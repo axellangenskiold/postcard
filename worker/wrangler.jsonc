@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "postcard",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "public" },
+  "d1_databases": [
+    // `wrangler d1 create postcard` prints the real id; paste it here before deploying.
+    { "binding": "DB", "database_name": "postcard", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ],
+  "r2_buckets": [
+    // `wrangler r2 bucket create postcard-media --jurisdiction eu` keeps files in the EU (design doc §20).
+    { "binding": "BUCKET", "bucket_name": "postcard-media", "jurisdiction": "eu" }
+  ],
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "triggers": { "crons": ["17 3 * * *"] },
+  "vars": {
+    "TEAM_ID": "ABCDE12345",
+    "BUNDLE_ID": "com.example.postcard",
+    "APP_STORE_ID": "",
+    "CONTACT_EMAIL": "hello@example.com"
+  }
+  // Secrets (wrangler secret put): ADMIN_PASSWORD. Local-only: DEV_AUTH=1 in .dev.vars.
+}

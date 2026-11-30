@@ -1,0 +1,15 @@
+{
+  "name": "postcard-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply postcard --local && wrangler dev",
+    "test": "node --experimental-strip-types --no-warnings test/auth.test.ts && node test/smoke.mjs",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "deploy": "wrangler d1 migrations apply postcard --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.50.0"
+  }
+}
