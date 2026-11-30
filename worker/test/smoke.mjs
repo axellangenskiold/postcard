@@ -1,12 +1,12 @@
 // End-to-end against a local `wrangler dev` (local D1 + R2, DEV_AUTH=1). Boots one if none is running.
 // Run: npm test
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execSync, spawn } from 'node:child_process';
 
 const BASE = process.env.BASE ?? 'http://localhost:8787';
 let dev;
 if (!(await fetch(BASE).catch(() => null))) {
-  dev = spawn('sh', ['-c', 'npx wrangler d1 migrations apply postcard --local >/dev/null && npx wrangler dev --port 8787'], { stdio: 'ignore', detached: true });
+  dev = spawn('sh', ['-c', 'npx wrangler d1 migrations apply postcard --local >/dev/null && npx wrangler dev --port 8787 --test-scheduled'], { stdio: 'ignore', detached: true });
   for (let i = 0; !(await fetch(BASE).catch(() => null)); i++) {
     if (i > 60) throw new Error('wrangler dev did not start');
     await new Promise((r) => setTimeout(r, 1000));
@@ -108,6 +108,20 @@ try {
   // Validation at the trust boundary.
   assert.equal((await call('/v1/postcards', { method: 'POST', session: olle, body: { from: 'O', note: 'x', photoCount: 11, recipients: [{ channel: 'messages' }] } })).status, 400);
   assert.equal((await call('/v1/postcards', { method: 'POST', session: olle, body: { from: 'O', note: 'x', photoCount: 1, recipients: [{ channel: 'carrier-pigeon' }] } })).status, 400);
+  // Daily sweep: deletes expired cards and their files, and leaves live ones alone.
+  const post = async () => {
+    const c = (await call('/v1/postcards', { method: 'POST', session: olle, body: { from: 'Olle', note: 'hi', photoCount: 1, recipients: [{ channel: 'link' }] } })).json;
+    for (const u of c.uploads) await call(new URL(u.url).pathname, { method: 'PUT', session: olle, body: u.kind === 'gif' ? gif : jpeg, type: u.kind === 'gif' ? 'image/gif' : 'image/jpeg' });
+    await call(`/v1/postcards/${c.id}/publish`, { method: 'POST', session: olle });
+    return { id: c.id, token: c.deliveries[0].token, photo: (await call(`/c/${c.deliveries[0].token}.json`)).json.photos[0].url };
+  };
+  const [old, live] = [await post(), await post()];
+  execSync(`npx wrangler d1 execute postcard --local --command "UPDATE postcards SET expires_at = 1 WHERE id = '${old.id}'"`, { stdio: 'ignore' });
+  assert.equal((await fetch(BASE + '/__scheduled?cron=17+3+*+*+*')).status, 200, 'run wrangler dev with --test-scheduled');
+  assert.equal((await call(`/c/${old.token}.json`)).status, 404, 'expired card is gone');
+  assert.equal((await fetch(old.photo)).status, 404, 'expired files are gone');
+  assert.equal((await call(`/c/${live.token}.json`)).status, 200, 'live card survives');
+  assert.equal((await fetch(live.photo)).status, 200, 'live files survive');
   console.log('smoke ok');
 } finally {
   if (dev) process.kill(-dev.pid);

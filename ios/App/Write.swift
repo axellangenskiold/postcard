@@ -63,6 +63,12 @@ struct WriteView: View {
             .padding(.horizontal, 20).padding(.vertical, 10)
             .background(Theme.paper.opacity(0.95))
         }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+            }
+        }
         .onChange(of: picked) { _, items in Task { await load(items) } }
         .sensoryFeedback(.impact(weight: .light), trigger: images.count)
     }

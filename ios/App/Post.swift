@@ -99,7 +99,7 @@ struct PostingView: View {
                 queue(next)
             }
         }
-        .navigationBarBackButtonHidden(poster.stamping || finished)
+        .navigationBarBackButtonHidden() // recipients are fixed once uploaded; "Finish later" leaves it on your desk
         .navigationTitle(finished ? "" : "Posting")
         .navigationBarTitleDisplayMode(.inline)
         .task { await poster.upload() }
@@ -114,6 +114,7 @@ struct PostingView: View {
             if let error = poster.error {
                 Text(error).font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
                 Button("Try again") { Task { await poster.upload() } }.buttonStyle(AirmailButtonStyle()).frame(maxWidth: 260)
+                Button("Finish later", action: onDone).font(.subheadline).foregroundStyle(Theme.muted)
                 Text("Your card is safe on your desk.").font(.footnote).foregroundStyle(Theme.muted)
             } else {
                 ProgressView()

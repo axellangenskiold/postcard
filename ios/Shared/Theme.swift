@@ -7,6 +7,7 @@ enum Theme {
     static let muted = Color(light: 0x6E6A62, dark: 0x9A958B)
     static let red = Color(hex: 0xC0392B)                         // the one accent: post-box red
     static let blue = Color(hex: 0x2C4A7A)                        // airmail stripes only
+    static let surface = Color(light: 0xFAF6EE, dark: 0x1D2535)  // grouped rows on the desk
     static let card = Color(hex: 0xFBF8F2)                        // cards are paper in any mode
     static let cardInk = Color(hex: 0x23324F)
     static let line = Color(hex: 0x23324F).opacity(0.16)

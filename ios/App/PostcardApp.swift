@@ -139,7 +139,7 @@ struct HomeView: View {
                         Divider().padding(.leading, 52)
                         NavigationLink(value: Route.mailbox) { BoxRow(title: "Your mailbox", detail: "Cards friends posted you", symbol: "mail.stack", count: store.cards(in: .mailbox).count) }
                     }
-                    .background(Theme.card.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
+                    .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .padding(20)
             }
