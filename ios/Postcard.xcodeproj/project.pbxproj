@@ -1,0 +1,774 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		018F797CF460636B39CBD034 /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369B6CCB51E579285FE0CBA8 /* Post.swift */; };
+		28A3CE7B906776BE903AFDBE /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = C11CB58CDD98A5E89B2868AD /* OFL.txt */; };
+		2CCDA3BFF3C88561D70DC179 /* Write.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD1C5F5D6C1E0CE629B1CDCB /* Write.swift */; };
+		2F586797CFCE73280F8C853C /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80D3AF5FFD0BE8CF1E798401 /* Settings.swift */; };
+		33E041F00DA0EE054DE34463 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDD7CEE63A53F0F2DC7FAC8 /* Theme.swift */; };
+		35AABACFBC87403B052B36B1 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A6D354E91D1BA5601181E9 /* API.swift */; };
+		40EFDFF42199593BB0D2622F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDD7CEE63A53F0F2DC7FAC8 /* Theme.swift */; };
+		667C26AC8731228A7BCE2162 /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CA11158E660FBA80BE5DA618 /* Caveat.ttf */; };
+		7AC8A6A24A661CA97BB3F6E5 /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31072CCDC8997923AC4139E8 /* Remote.swift */; };
+		7FCBB0834B1C154CBE046DBB /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CA11158E660FBA80BE5DA618 /* Caveat.ttf */; };
+		81C53D7E56083E7F9A232B5F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDD7CEE63A53F0F2DC7FAC8 /* Theme.swift */; };
+		85D1CC83AE570E5B7AF1787C /* MessagesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB495AF302E7E3A7D50C1782 /* MessagesViewController.swift */; };
+		876FDC8599C472FAE2E9EB8D /* Boxes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EBE3908D86751F10D7C28A1 /* Boxes.swift */; };
+		8ABDF68759B1F11B19C6366D /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C783B7117B1FA449FECD358 /* Store.swift */; };
+		8E8B9A1EF7536132956CADAC /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31072CCDC8997923AC4139E8 /* Remote.swift */; };
+		95E85BF49606DE1BD1F4D1F2 /* PostcardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9E78D16464B023E9E5A63C6 /* PostcardApp.swift */; };
+		9784323246F7854DB16A1F02 /* Media.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2275189CC9609FCCD193A2DA /* Media.swift */; };
+		9C461F09A9814ED569FB4E3F /* ClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4878145C01D1C0AB8D8547 /* ClipApp.swift */; };
+		A056B11E6CB69F5D130A9BA8 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BB19CA39F756F93BB90031 /* Card.swift */; };
+		A285F571536C15FFD5780606 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C06AFDE6EC6184E15B8C57CB /* Assets.xcassets */; };
+		AB133E031A64D6FF0A45E642 /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CA11158E660FBA80BE5DA618 /* Caveat.ttf */; };
+		AFD4FD4E32217A73234AF97B /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = C11CB58CDD98A5E89B2868AD /* OFL.txt */; };
+		B5EBE6ACD5FBE216ECCF64CC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3CFEE761EFCCA57D2161F501 /* Assets.xcassets */; };
+		B6B2E07204D203039E7B2931 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BB19CA39F756F93BB90031 /* Card.swift */; };
+		BA8F191F2D3BF57991C984D2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6D06975FBC0282031E89261 /* Assets.xcassets */; };
+		C7F78E6A9BC444A02984B6F5 /* PostcardFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A47E770F0CCCDA184ADEF528 /* PostcardFlowTests.swift */; };
+		C8E673C6A00E525ABBF3E45E /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6FF5EC98D7D6376C9AA228F /* Sheets.swift */; };
+		C9E40603CA93253C913B43C5 /* PostcardMessages.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 372070E293351C73D3AFE9DC /* PostcardMessages.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CCC67826935909E0B0E02966 /* PostcardClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 230F694CC179C49CFFF035C1 /* PostcardClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CFB531D50683C3C8F9182B44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3CFEE761EFCCA57D2161F501 /* Assets.xcassets */; };
+		D20D05EABF280A96054B3834 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3CFEE761EFCCA57D2161F501 /* Assets.xcassets */; };
+		F07F9D5C8DAA93ADE20E7306 /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31072CCDC8997923AC4139E8 /* Remote.swift */; };
+		F14AD9FB9D50FC70F9C0F206 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BB19CA39F756F93BB90031 /* Card.swift */; };
+		FF27750212D093AE104EAD03 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = C11CB58CDD98A5E89B2868AD /* OFL.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2BA1A7C4E1E23271294D6D31 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DC3837540E54DF85D87F7126 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9C4F07A891FF4B6C9FB0BB3B;
+			remoteInfo = PostcardClip;
+		};
+		2C260AC32A6FE71E0F641DBA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DC3837540E54DF85D87F7126 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9A4F548AF032452148629A94;
+			remoteInfo = PostcardMessages;
+		};
+		E75C6CAFB7A49880A471A813 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DC3837540E54DF85D87F7126 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7AE36F9A529730265C8ADD89;
+			remoteInfo = Postcard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4EFD3A4BD8CFA85EFE4014A5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C9E40603CA93253C913B43C5 /* PostcardMessages.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E3355FECAAA00CC8E9AB7FF /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolderSpec = 16;
+			files = (
+				CCC67826935909E0B0E02966 /* PostcardClip.app in Embed App Clips */,
+			);
+			name = "Embed App Clips";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0170C1339B1935FC73DC8886 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		101F1CE325BE8FF0EEBD0058 /* PostcardClip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PostcardClip.entitlements; sourceTree = "<group>"; };
+		1C783B7117B1FA449FECD358 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		1DDD7CEE63A53F0F2DC7FAC8 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		2275189CC9609FCCD193A2DA /* Media.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Media.swift; sourceTree = "<group>"; };
+		230F694CC179C49CFFF035C1 /* PostcardClip.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PostcardClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D021A45E3F6CC9C6F8DB9EA /* Postcard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Postcard.entitlements; sourceTree = "<group>"; };
+		2FA52329BF7F6A57FCC74DF0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		31072CCDC8997923AC4139E8 /* Remote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Remote.swift; sourceTree = "<group>"; };
+		369B6CCB51E579285FE0CBA8 /* Post.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Post.swift; sourceTree = "<group>"; };
+		372070E293351C73D3AFE9DC /* PostcardMessages.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PostcardMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3CFEE761EFCCA57D2161F501 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4516E61474954D1662759D7F /* Postcard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Postcard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5325C48F7796885DFBEFEAA4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5EBE3908D86751F10D7C28A1 /* Boxes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Boxes.swift; sourceTree = "<group>"; };
+		65A6D354E91D1BA5601181E9 /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
+		6E65022B7FEF549EDED865D9 /* PostcardMessages.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PostcardMessages.entitlements; sourceTree = "<group>"; };
+		80D3AF5FFD0BE8CF1E798401 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		A47E770F0CCCDA184ADEF528 /* PostcardFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostcardFlowTests.swift; sourceTree = "<group>"; };
+		B6C63FB29A5F36D2530B50D3 /* PostcardUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PostcardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C06AFDE6EC6184E15B8C57CB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C0BB19CA39F756F93BB90031 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
+		C11CB58CDD98A5E89B2868AD /* OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL.txt; sourceTree = "<group>"; };
+		C6D06975FBC0282031E89261 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CA11158E660FBA80BE5DA618 /* Caveat.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Caveat.ttf; sourceTree = "<group>"; };
+		CB495AF302E7E3A7D50C1782 /* MessagesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesViewController.swift; sourceTree = "<group>"; };
+		D6FF5EC98D7D6376C9AA228F /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		DD1C5F5D6C1E0CE629B1CDCB /* Write.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Write.swift; sourceTree = "<group>"; };
+		DD4878145C01D1C0AB8D8547 /* ClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipApp.swift; sourceTree = "<group>"; };
+		F9E78D16464B023E9E5A63C6 /* PostcardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostcardApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1CD30A15863A6F06C67002A6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4516E61474954D1662759D7F /* Postcard.app */,
+				230F694CC179C49CFFF035C1 /* PostcardClip.app */,
+				372070E293351C73D3AFE9DC /* PostcardMessages.appex */,
+				B6C63FB29A5F36D2530B50D3 /* PostcardUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3D3649C07BABCDD99C62B2B1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				65A6D354E91D1BA5601181E9 /* API.swift */,
+				C06AFDE6EC6184E15B8C57CB /* Assets.xcassets */,
+				5EBE3908D86751F10D7C28A1 /* Boxes.swift */,
+				0170C1339B1935FC73DC8886 /* Info.plist */,
+				2275189CC9609FCCD193A2DA /* Media.swift */,
+				369B6CCB51E579285FE0CBA8 /* Post.swift */,
+				2D021A45E3F6CC9C6F8DB9EA /* Postcard.entitlements */,
+				F9E78D16464B023E9E5A63C6 /* PostcardApp.swift */,
+				80D3AF5FFD0BE8CF1E798401 /* Settings.swift */,
+				D6FF5EC98D7D6376C9AA228F /* Sheets.swift */,
+				1C783B7117B1FA449FECD358 /* Store.swift */,
+				DD1C5F5D6C1E0CE629B1CDCB /* Write.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5C3FDB8AC82BE6512BAB77E0 /* Clip */ = {
+			isa = PBXGroup;
+			children = (
+				DD4878145C01D1C0AB8D8547 /* ClipApp.swift */,
+				2FA52329BF7F6A57FCC74DF0 /* Info.plist */,
+				101F1CE325BE8FF0EEBD0058 /* PostcardClip.entitlements */,
+			);
+			path = Clip;
+			sourceTree = "<group>";
+		};
+		6AE6C2066C70E6C614A29A22 = {
+			isa = PBXGroup;
+			children = (
+				3D3649C07BABCDD99C62B2B1 /* App */,
+				5C3FDB8AC82BE6512BAB77E0 /* Clip */,
+				894BEA19BCBCB615E7856F36 /* Messages */,
+				BA472D3BCDA64A5DBC3F4F02 /* Shared */,
+				F6202B4D0B267FEC4D770D37 /* UITests */,
+				1CD30A15863A6F06C67002A6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		894BEA19BCBCB615E7856F36 /* Messages */ = {
+			isa = PBXGroup;
+			children = (
+				C6D06975FBC0282031E89261 /* Assets.xcassets */,
+				5325C48F7796885DFBEFEAA4 /* Info.plist */,
+				CB495AF302E7E3A7D50C1782 /* MessagesViewController.swift */,
+				6E65022B7FEF549EDED865D9 /* PostcardMessages.entitlements */,
+			);
+			path = Messages;
+			sourceTree = "<group>";
+		};
+		BA472D3BCDA64A5DBC3F4F02 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3CFEE761EFCCA57D2161F501 /* Assets.xcassets */,
+				C0BB19CA39F756F93BB90031 /* Card.swift */,
+				31072CCDC8997923AC4139E8 /* Remote.swift */,
+				1DDD7CEE63A53F0F2DC7FAC8 /* Theme.swift */,
+				E3C17DC671C9FAB2EB118959 /* Fonts */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E3C17DC671C9FAB2EB118959 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				CA11158E660FBA80BE5DA618 /* Caveat.ttf */,
+				C11CB58CDD98A5E89B2868AD /* OFL.txt */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		F6202B4D0B267FEC4D770D37 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				A47E770F0CCCDA184ADEF528 /* PostcardFlowTests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		29DBEF1CA6C9FBA58C4858A2 /* PostcardUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5BE21490A2D9BB234617F23 /* Build configuration list for PBXNativeTarget "PostcardUITests" */;
+			buildPhases = (
+				705A8B1D5E41E71DABE21A4D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EF628D69BAD09EC80B38E0BC /* PBXTargetDependency */,
+			);
+			name = PostcardUITests;
+			packageProductDependencies = (
+			);
+			productName = PostcardUITests;
+			productReference = B6C63FB29A5F36D2530B50D3 /* PostcardUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		7AE36F9A529730265C8ADD89 /* Postcard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 939AA5431B30B2837BA90EBA /* Build configuration list for PBXNativeTarget "Postcard" */;
+			buildPhases = (
+				F2CCD89E3B80D63F108EFF36 /* Sources */,
+				E6AE634EC4F96710F0A00089 /* Resources */,
+				4EFD3A4BD8CFA85EFE4014A5 /* Embed Foundation Extensions */,
+				8E3355FECAAA00CC8E9AB7FF /* Embed App Clips */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8C904880BEE16AD21432CA33 /* PBXTargetDependency */,
+				0A6165B8976D6946353A25BB /* PBXTargetDependency */,
+			);
+			name = Postcard;
+			packageProductDependencies = (
+			);
+			productName = Postcard;
+			productReference = 4516E61474954D1662759D7F /* Postcard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9A4F548AF032452148629A94 /* PostcardMessages */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3EAC43E1EB79AFE2DEE70FA5 /* Build configuration list for PBXNativeTarget "PostcardMessages" */;
+			buildPhases = (
+				DBD4358E655136B7CDA5B19D /* Sources */,
+				BFE483A18B830E864ABAC542 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PostcardMessages;
+			packageProductDependencies = (
+			);
+			productName = PostcardMessages;
+			productReference = 372070E293351C73D3AFE9DC /* PostcardMessages.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
+		9C4F07A891FF4B6C9FB0BB3B /* PostcardClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 971BBFB9BDA6706AB58E7E8C /* Build configuration list for PBXNativeTarget "PostcardClip" */;
+			buildPhases = (
+				C3F97803D832442D0C4433DB /* Sources */,
+				C6CBE7BE1CA141A4B2548B63 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PostcardClip;
+			packageProductDependencies = (
+			);
+			productName = PostcardClip;
+			productReference = 230F694CC179C49CFFF035C1 /* PostcardClip.app */;
+			productType = "com.apple.product-type.application.on-demand-install-capable";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DC3837540E54DF85D87F7126 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					29DBEF1CA6C9FBA58C4858A2 = {
+						DevelopmentTeam = "";
+						TestTargetID = 7AE36F9A529730265C8ADD89;
+					};
+					7AE36F9A529730265C8ADD89 = {
+						DevelopmentTeam = "";
+					};
+					9A4F548AF032452148629A94 = {
+						DevelopmentTeam = "";
+					};
+					9C4F07A891FF4B6C9FB0BB3B = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 963F88B5740CB5E49CE26EF8 /* Build configuration list for PBXProject "Postcard" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6AE6C2066C70E6C614A29A22;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1CD30A15863A6F06C67002A6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7AE36F9A529730265C8ADD89 /* Postcard */,
+				9C4F07A891FF4B6C9FB0BB3B /* PostcardClip */,
+				9A4F548AF032452148629A94 /* PostcardMessages */,
+				29DBEF1CA6C9FBA58C4858A2 /* PostcardUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BFE483A18B830E864ABAC542 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA8F191F2D3BF57991C984D2 /* Assets.xcassets in Resources */,
+				CFB531D50683C3C8F9182B44 /* Assets.xcassets in Resources */,
+				7FCBB0834B1C154CBE046DBB /* Caveat.ttf in Resources */,
+				FF27750212D093AE104EAD03 /* OFL.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6CBE7BE1CA141A4B2548B63 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D20D05EABF280A96054B3834 /* Assets.xcassets in Resources */,
+				667C26AC8731228A7BCE2162 /* Caveat.ttf in Resources */,
+				AFD4FD4E32217A73234AF97B /* OFL.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6AE634EC4F96710F0A00089 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A285F571536C15FFD5780606 /* Assets.xcassets in Resources */,
+				B5EBE6ACD5FBE216ECCF64CC /* Assets.xcassets in Resources */,
+				AB133E031A64D6FF0A45E642 /* Caveat.ttf in Resources */,
+				28A3CE7B906776BE903AFDBE /* OFL.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		705A8B1D5E41E71DABE21A4D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7F78E6A9BC444A02984B6F5 /* PostcardFlowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3F97803D832442D0C4433DB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B6B2E07204D203039E7B2931 /* Card.swift in Sources */,
+				9C461F09A9814ED569FB4E3F /* ClipApp.swift in Sources */,
+				7AC8A6A24A661CA97BB3F6E5 /* Remote.swift in Sources */,
+				33E041F00DA0EE054DE34463 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBD4358E655136B7CDA5B19D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F14AD9FB9D50FC70F9C0F206 /* Card.swift in Sources */,
+				85D1CC83AE570E5B7AF1787C /* MessagesViewController.swift in Sources */,
+				F07F9D5C8DAA93ADE20E7306 /* Remote.swift in Sources */,
+				40EFDFF42199593BB0D2622F /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2CCD89E3B80D63F108EFF36 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35AABACFBC87403B052B36B1 /* API.swift in Sources */,
+				876FDC8599C472FAE2E9EB8D /* Boxes.swift in Sources */,
+				A056B11E6CB69F5D130A9BA8 /* Card.swift in Sources */,
+				9784323246F7854DB16A1F02 /* Media.swift in Sources */,
+				018F797CF460636B39CBD034 /* Post.swift in Sources */,
+				95E85BF49606DE1BD1F4D1F2 /* PostcardApp.swift in Sources */,
+				8E8B9A1EF7536132956CADAC /* Remote.swift in Sources */,
+				2F586797CFCE73280F8C853C /* Settings.swift in Sources */,
+				C8E673C6A00E525ABBF3E45E /* Sheets.swift in Sources */,
+				8ABDF68759B1F11B19C6366D /* Store.swift in Sources */,
+				81C53D7E56083E7F9A232B5F /* Theme.swift in Sources */,
+				2CCDA3BFF3C88561D70DC179 /* Write.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0A6165B8976D6946353A25BB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9A4F548AF032452148629A94 /* PostcardMessages */;
+			targetProxy = 2C260AC32A6FE71E0F641DBA /* PBXContainerItemProxy */;
+		};
+		8C904880BEE16AD21432CA33 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9C4F07A891FF4B6C9FB0BB3B /* PostcardClip */;
+			targetProxy = 2BA1A7C4E1E23271294D6D31 /* PBXContainerItemProxy */;
+		};
+		EF628D69BAD09EC80B38E0BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7AE36F9A529730265C8ADD89 /* Postcard */;
+			targetProxy = E75C6CAFB7A49880A471A813 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2B2663028E79E8D8D93EC228 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = Clip/PostcardClip.entitlements;
+				INFOPLIST_FILE = Clip/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).Clip";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4F5798F12DCB46FEFFC6DF51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Postcard.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		57E795DC3247CDDF419372F2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				API_BASE = "http://localhost:8787";
+				APP_GROUP = group.com.example.postcard;
+				BUNDLE_ID = com.example.postcard;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				POSTCARD_DOMAIN = postcard.example;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		5B59C4414BB43C90FCF63469 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.PostcardUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Postcard;
+			};
+			name = Debug;
+		};
+		6444AAD344E5E63FEF150086 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Postcard.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		69F830774507428A171F3ADF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				API_BASE = "https://$(POSTCARD_DOMAIN)";
+				APP_GROUP = group.com.example.postcard;
+				BUNDLE_ID = com.example.postcard;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				POSTCARD_DOMAIN = postcard.example;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		77A781C42E5DAF5E8CAA142E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = Messages/PostcardMessages.entitlements;
+				INFOPLIST_FILE = Messages/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).Messages";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9F69A08C2B6A5241C17A9396 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.PostcardUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Postcard;
+			};
+			name = Release;
+		};
+		CF571D2696B22FB7D0C67AD2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = Clip/PostcardClip.entitlements;
+				INFOPLIST_FILE = Clip/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).Clip";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F9DC8BF855654C5FF10E67E8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = Messages/PostcardMessages.entitlements;
+				INFOPLIST_FILE = Messages/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).Messages";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3EAC43E1EB79AFE2DEE70FA5 /* Build configuration list for PBXNativeTarget "PostcardMessages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F9DC8BF855654C5FF10E67E8 /* Debug */,
+				77A781C42E5DAF5E8CAA142E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		939AA5431B30B2837BA90EBA /* Build configuration list for PBXNativeTarget "Postcard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6444AAD344E5E63FEF150086 /* Debug */,
+				4F5798F12DCB46FEFFC6DF51 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		963F88B5740CB5E49CE26EF8 /* Build configuration list for PBXProject "Postcard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57E795DC3247CDDF419372F2 /* Debug */,
+				69F830774507428A171F3ADF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		971BBFB9BDA6706AB58E7E8C /* Build configuration list for PBXNativeTarget "PostcardClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B2663028E79E8D8D93EC228 /* Debug */,
+				CF571D2696B22FB7D0C67AD2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A5BE21490A2D9BB234617F23 /* Build configuration list for PBXNativeTarget "PostcardUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B59C4414BB43C90FCF63469 /* Debug */,
+				9F69A08C2B6A5241C17A9396 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DC3837540E54DF85D87F7126 /* Project object */;
+}

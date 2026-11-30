@@ -28,7 +28,7 @@ export const postmark = (city: string | null, date: string) => `<svg class="post
 <path stroke-width="2" d="M66 23c8-6 16 6 24 0s16 6 24 0s12 4 16 1M66 32c8-6 16 6 24 0s16 6 24 0s12 4 16 1M66 41c8-6 16 6 24 0s16 6 24 0s12 4 16 1"/></g>
 <g fill="currentColor" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="700">
 <text x="32" y="30" font-size="8" letter-spacing=".8"${city && city.length > 9 ? ' textLength="40" lengthAdjust="spacingAndGlyphs"' : ''}>${esc((city || '★ ★ ★').toUpperCase())}</text>
-<text x="32" y="41" font-size="6.5" letter-spacing=".3">${date}</text></g></svg>`;
+<text x="32" y="40" font-size="5.8">${date}</text></g></svg>`;
 
 export function viewerPage(c: Card, token: string, env: Env): string {
   const title = `A postcard from ${c.from}`;
