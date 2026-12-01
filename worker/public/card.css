@@ -91,6 +91,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 
 /* ---- Around the card ---- */
 .hint { margin: -8px 0 0; color: var(--muted); font-size: 14px; }
+.flipped ~ .hint { visibility: hidden; }
 .turn { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: #1E2838; cursor: pointer; }
 .button {
   display: inline-block; padding: 12px 26px; border-radius: 999px; color: #fff; font-weight: 600; text-decoration: none; border: 3px solid transparent;
