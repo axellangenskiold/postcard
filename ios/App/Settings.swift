@@ -6,6 +6,13 @@ struct SignInView: View {
     @Environment(\.colorScheme) private var scheme
     @State private var error: String?
 
+    #if DEBUG
+    /// Debug builds against the dev server on your Mac (simulator, or ./device.sh with a free Apple ID, which can't sign Sign in with Apple).
+    private static let devServer = Config.api.scheme == "http"
+    #else
+    private static let devServer = false
+    #endif
+
     var body: some View {
         VStack(spacing: 22) {
             Spacer()
@@ -21,17 +28,16 @@ struct SignInView: View {
                     .padding(14).background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
                     .foregroundStyle(Theme.cardInk)
             }
-            SignInWithAppleButton(.continue) { $0.requestedScopes = [.fullName] } onCompletion: { result in
-                Task { await signIn(result) }
+            if Self.devServer {
+                Button("Sign in for development") { Task { await devSignIn() } }.buttonStyle(AirmailButtonStyle())
+            } else {
+                SignInWithAppleButton(.continue) { $0.requestedScopes = [.fullName] } onCompletion: { result in
+                    Task { await signIn(result) }
+                }
+                .signInWithAppleButtonStyle(scheme == .dark ? .white : .black)
+                .frame(height: 52)
+                .clipShape(Capsule())
             }
-            .signInWithAppleButtonStyle(scheme == .dark ? .white : .black)
-            .frame(height: 52)
-            .clipShape(Capsule())
-            #if DEBUG
-            if Config.api.host == "localhost" {
-                Button("Sign in for development") { Task { await devSignIn() } }.font(.footnote)
-            }
-            #endif
             if let error { Text(error).font(.footnote).foregroundStyle(Theme.red) }
             Text("We never see your contacts or your phone number.").font(.footnote).foregroundStyle(Theme.muted)
         }
@@ -41,14 +47,15 @@ struct SignInView: View {
     }
 
     private func signIn(_ result: Result<ASAuthorization, Error>) async {
-        guard case .success(let auth) = result,
-              let credential = auth.credential as? ASAuthorizationAppleIDCredential,
-              let token = credential.identityToken.flatMap({ String(data: $0, encoding: .utf8) })
-        else { return }
-        if name.isEmpty { name = credential.fullName?.givenName ?? "" }
         do {
+            guard let credential = try result.get().credential as? ASAuthorizationAppleIDCredential,
+                  let token = credential.identityToken.flatMap({ String(data: $0, encoding: .utf8) })
+            else { return }
+            if name.isEmpty { name = credential.fullName?.givenName ?? "" }
             let s: API.Session = try await API.call("POST", "v1/auth/apple", json: ["identityToken": token])
             API.session = s.session
+        } catch ASAuthorizationError.canceled {
+            // closed the sheet
         } catch { self.error = error.localizedDescription }
     }
 

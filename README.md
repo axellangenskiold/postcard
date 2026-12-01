@@ -31,6 +31,11 @@ cd ios && TEST_RUNNER_SCREENSHOTS=/tmp/shots xcodebuild test -project Postcard.x
 ```
 
 Open a card as a recipient with the app: `xcrun simctl openurl booted postcard://c/<token>`.
+
+**On your own iPhone with a free Apple ID:** `cd worker && npm run dev -- --ip 0.0.0.0`, then `ios/device.sh`
+(set `TEAM=` to your Personal Team ID). It builds from `ios/free-team.yml`, which leaves out what personal teams
+can't sign (Sign in with Apple, App Clip, universal links, app group), and points the app at this Mac.
+Free builds expire after 7 days; run it again. Links you post only open on your network until the Worker is deployed.
 Admin (reports): http://localhost:8787/admin (any user, password `dev`).
 
 ## Deploy (needs your Cloudflare account)

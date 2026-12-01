@@ -1,0 +1,25 @@
+# Build for your own iPhone with a free Apple ID ("Personal Team"). Used by ./device.sh, generates PostcardFree.xcodeproj.
+# Personal teams can't sign Sign in with Apple, App Clips, universal links or app groups, so they're left out here:
+# you sign in with the debug button against the dev server on your Mac. The real project.yml is untouched.
+include: [project.yml]
+name: PostcardFree
+targets:
+  Postcard:
+    sources:REPLACE: [{ path: App, excludes: [Info.plist] }, Shared]
+    dependencies:REPLACE:
+      - target: PostcardMessages
+    entitlements:REPLACE: { path: build/free/Postcard.entitlements, properties: {} }
+    info:
+      path: build/free/Postcard-Info.plist
+      properties:
+        NSLocalNetworkUsageDescription: Talks to the Postcard dev server on your Mac.
+  PostcardMessages:
+    sources:REPLACE: [{ path: Messages, excludes: [Info.plist] }, Shared]
+    entitlements:REPLACE: { path: build/free/Messages.entitlements, properties: {} }
+    info:
+      path: build/free/Messages-Info.plist
+      properties:
+        NSLocalNetworkUsageDescription: Talks to the Postcard dev server on your Mac.
+  PostcardClip:
+    entitlements:REPLACE: { path: build/free/Clip.entitlements, properties: {} }
+    info: { path: build/free/Clip-Info.plist }
