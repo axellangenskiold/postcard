@@ -42,16 +42,27 @@ a { color: inherit; }
   box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 14px 34px -10px rgba(20, 28, 40, .35);
 }
 
-.photos { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.photos::-webkit-scrollbar { display: none; }
-.photos img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; user-select: none; -webkit-user-drag: none; }
-.front::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 9cqw rgba(20, 20, 30, .16); }
-.dots { position: absolute; z-index: 1; left: 0; right: 0; bottom: 3cqw; display: flex; justify-content: center; gap: 6px; }
-.dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .5); box-shadow: 0 0 2px rgba(0, 0, 0, .3); }
-.dots i.on { background: #fff; }
-.nav { display: none; position: absolute; z-index: 1; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .8); color: var(--card-ink); font-size: 22px; line-height: 1; cursor: pointer; }
-.prev { left: 12px; } .next { right: 12px; }
-@media (hover: hover) { .nav { display: block; opacity: 0; transition: opacity .2s; } .front:hover .nav { opacity: 1; } }
+/* The front: photos laid out like prints on the card (mirrors CardFront in Card.swift). */
+.collage { display: flex; flex-direction: column; gap: 1.2cqw; height: 100%; padding: 1.6cqw; background: var(--card) var(--grain); }
+.collage.cols { flex-direction: row; }
+.collage > div { flex: 1; display: flex; gap: 1.2cqw; min-width: 0; min-height: 0; }
+.collage.cols > div { flex-direction: column; }
+.collage.cols > div:first-child { flex: 1.4; }
+.collage img { flex: 1; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: cover; border-radius: .4cqw; cursor: zoom-in; user-select: none; -webkit-user-drag: none; }
+.collage img:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Full-screen photos: native swipe via scroll-snap. */
+body:has(.viewer[open]) { overflow: hidden; }
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b0d12; color: #fff; }
+.viewer::backdrop { background: #0b0d12; }
+.strip { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.strip::-webkit-scrollbar { display: none; }
+.strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; user-select: none; -webkit-user-drag: none; }
+.close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 18px; cursor: pointer; }
+.count { position: absolute; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 14px; opacity: .75; pointer-events: none; }
+.nav { display: none; position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.prev { left: 16px; } .next { right: 16px; }
+@media (hover: hover) { .nav { display: block; } }
 
 .back { transform: rotateY(180deg); display: grid; grid-template-columns: 60% 40%; padding: 7cqw 4.5cqw 4.5cqw; background: var(--card) var(--grain); color: var(--card-ink); }
 .back::before { content: ""; position: absolute; left: 60%; top: 8cqw; bottom: 5cqw; width: 1px; background: var(--line); }
@@ -79,7 +90,8 @@ a { color: inherit; }
 }
 
 /* ---- Around the card ---- */
-.hint { margin: 0; color: var(--muted); font-size: 14px; }
+.hint { margin: -8px 0 0; color: var(--muted); font-size: 14px; }
+.turn { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: #1E2838; cursor: pointer; }
 .button {
   display: inline-block; padding: 12px 26px; border-radius: 999px; color: #fff; font-weight: 600; text-decoration: none; border: 3px solid transparent;
   background: linear-gradient(var(--red), var(--red)) padding-box,

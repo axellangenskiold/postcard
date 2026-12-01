@@ -68,6 +68,8 @@ try {
   assert.equal(page.status, 200);
   assert.ok(page.text.includes('og:image') && page.text.includes('noindex'));
   assert.ok(page.text.includes('Greetings from Lisbon! &#60;script&#62;'), 'note is escaped');
+  assert.equal(page.text.match(/<img [^>]*data-i=/g).length, 2, 'collage shows every photo');
+  assert.ok(Math.abs(card.expiresAt - card.postedAt - 365 * 86_400_000) < 1000, 'a year by default');
 
   // Mailbox: Olle claims, sender cannot claim own card.
   assert.deepEqual((await call('/v1/claims', { method: 'POST', session: sara, body: { tokens: [token] } })).json.tokens, []);
@@ -108,16 +110,20 @@ try {
   // Validation at the trust boundary.
   assert.equal((await call('/v1/postcards', { method: 'POST', session: olle, body: { from: 'O', note: 'x', photoCount: 11, recipients: [{ channel: 'messages' }] } })).status, 400);
   assert.equal((await call('/v1/postcards', { method: 'POST', session: olle, body: { from: 'O', note: 'x', photoCount: 1, recipients: [{ channel: 'carrier-pigeon' }] } })).status, 400);
+  assert.equal((await call('/v1/postcards', { method: 'POST', session: olle, body: { from: 'O', note: 'x', photoCount: 1, days: 3, recipients: [{ channel: 'link' }] } })).status, 400, 'only a day, week, month or year');
   // Daily sweep: deletes expired cards and their files, and leaves live ones alone.
   const post = async () => {
-    const c = (await call('/v1/postcards', { method: 'POST', session: olle, body: { from: 'Olle', note: 'hi', photoCount: 1, recipients: [{ channel: 'link' }] } })).json;
+    const c = (await call('/v1/postcards', { method: 'POST', session: olle, body: { from: 'Olle', note: 'hi', photoCount: 1, days: 1, recipients: [{ channel: 'link' }] } })).json;
     for (const u of c.uploads) await call(new URL(u.url).pathname, { method: 'PUT', session: olle, body: u.kind === 'gif' ? gif : jpeg, type: u.kind === 'gif' ? 'image/gif' : 'image/jpeg' });
     await call(`/v1/postcards/${c.id}/publish`, { method: 'POST', session: olle });
     return { id: c.id, token: c.deliveries[0].token, photo: (await call(`/c/${c.deliveries[0].token}.json`)).json.photos[0].url };
   };
   const [old, live] = [await post(), await post()];
+  const day = (await call(`/c/${live.token}.json`)).json;
+  assert.ok(Math.abs(day.expiresAt - day.postedAt - 86_400_000) < 1000, 'a card can last a day');
   execSync(`npx wrangler d1 execute postcard --local --command "UPDATE postcards SET expires_at = 1 WHERE id = '${old.id}'"`, { stdio: 'ignore' });
-  assert.equal((await fetch(BASE + '/__scheduled?cron=17+3+*+*+*')).status, 200, 'run wrangler dev with --test-scheduled');
+  assert.equal((await call(`/c/${old.token}.json`)).status, 404, 'an expired card stops opening right away');
+  assert.equal((await fetch(BASE + '/__scheduled?cron=17+*+*+*+*')).status, 200, 'run wrangler dev with --test-scheduled');
   assert.equal((await call(`/c/${old.token}.json`)).status, 404, 'expired card is gone');
   assert.equal((await fetch(old.photo)).status, 404, 'expired files are gone');
   assert.equal((await call(`/c/${live.token}.json`)).status, 200, 'live card survives');

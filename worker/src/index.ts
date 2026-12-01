@@ -4,6 +4,7 @@ import { adminPage, messagePage, viewerPage, type Card } from './html';
 
 const DAY = 86_400_000;
 const CHANNELS = ['messages', 'whatsapp', 'link'];
+const LIFETIMES = [1, 7, 30, 365]; // days: a day, a week, a month, a year
 export const STAMPS = ['airmail', 'sun', 'mountain', 'city', 'flower', 'snow', 'leaf', 'heart'];
 const ID = '([0-9A-Za-z]{22})';
 const now = () => Date.now();
@@ -186,6 +187,8 @@ async function create(req: Request, env: Env, me: string, origin: string): Promi
   const note = str(b.note ?? '', 0, 1000);
   const stamp = STAMPS.includes(b.stamp) ? b.stamp : 'airmail';
   const city = b.postmarkCity ? str(b.postmarkCity, 1, 60) : null;
+  const days = b.days ?? 365;
+  if (!LIFETIMES.includes(days)) return fail(400, 'days');
   const photos = b.photoCount;
   if (!Number.isInteger(photos) || photos < 1 || photos > 10) return fail(400, 'photoCount');
   const recipients = b.recipients;
@@ -200,8 +203,8 @@ async function create(req: Request, env: Env, me: string, origin: string): Promi
   const rows = media.map((x) => ({ ...x, id: rid(), key: rid() + (x.kind === 'gif' ? '.gif' : '.jpg') }));
   const tokens = recipients.map(() => rid());
   await env.DB.batch([
-    env.DB.prepare('INSERT INTO postcards (id, sender_id, sender_name, note, stamp_id, postmark_city, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(id, me, from, note, stamp, city, 'draft', t),
+    env.DB.prepare('INSERT INTO postcards (id, sender_id, sender_name, note, stamp_id, postmark_city, status, created_at, lifetime_days) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(id, me, from, note, stamp, city, 'draft', t, days),
     ...rows.map((r) => env.DB.prepare('INSERT INTO media (id, postcard_id, kind, position, r2_key) VALUES (?, ?, ?, ?, ?)').bind(r.id, id, r.kind, r.position, r.key)),
     ...tokens.map((tok, i) => env.DB.prepare('INSERT INTO deliveries (token, postcard_id, channel, created_at) VALUES (?, ?, ?, ?)').bind(tok, id, recipients[i].channel, t)),
   ]);
@@ -231,9 +234,9 @@ async function upload(req: Request, env: Env, me: string, id: string, mediaId: s
 async function publish(env: Env, me: string, id: string): Promise<Response> {
   const t = now();
   const r = await env.DB.prepare(
-    `UPDATE postcards SET status = 'published', published_at = ?1, expires_at = ?2
+    `UPDATE postcards SET status = 'published', published_at = ?1, expires_at = ?1 + lifetime_days * ?2
      WHERE id = ?3 AND sender_id = ?4 AND status = 'draft' AND NOT EXISTS (SELECT 1 FROM media WHERE postcard_id = ?3 AND bytes IS NULL)`,
-  ).bind(t, t + 365 * DAY, id, me).run();
+  ).bind(t, DAY, id, me).run();
   if (r.meta.changes) return json({ ok: true });
   const status = await env.DB.prepare('SELECT status FROM postcards WHERE id = ? AND sender_id = ?').bind(id, me).first<string>('status');
   if (status === 'published') return json({ ok: true }); // a retried publish
@@ -268,10 +271,11 @@ async function recall(env: Env, id: string) {
 
 export async function loadCard(env: Env, token: string, origin: string): Promise<Card | { recalled: true } | null> {
   const c = await env.DB.prepare(
-    `SELECT p.id, p.sender_name, p.note, p.stamp_id, p.postmark_city, p.status, p.published_at, d.recalled_at
+    `SELECT p.id, p.sender_name, p.note, p.stamp_id, p.postmark_city, p.status, p.published_at, p.expires_at, d.recalled_at
      FROM deliveries d JOIN postcards p ON p.id = d.postcard_id WHERE d.token = ?`,
-  ).bind(token).first<{ id: string; sender_name: string; note: string; stamp_id: string; postmark_city: string | null; status: string; published_at: number; recalled_at: number | null }>();
+  ).bind(token).first<{ id: string; sender_name: string; note: string; stamp_id: string; postmark_city: string | null; status: string; published_at: number; expires_at: number; recalled_at: number | null }>();
   if (!c || c.status === 'draft') return null;
+  if (c.expires_at < now()) return null; // past its time; the hourly sweep deletes the files
   if (c.status === 'recalled' || c.recalled_at) return { recalled: true };
   const { results } = await env.DB.prepare('SELECT kind, position, r2_key FROM media WHERE postcard_id = ? ORDER BY position')
     .bind(c.id).all<{ kind: string; position: number; r2_key: string }>();
@@ -282,6 +286,7 @@ export async function loadCard(env: Env, token: string, origin: string): Promise
     stamp: c.stamp_id,
     city: c.postmark_city,
     postedAt: c.published_at,
+    expiresAt: c.expires_at,
     photos: results.filter((x) => x.kind === 'photo').map((x) => ({ url: url('photo', x.position), thumb: url('thumb', x.position) })),
     gif: url('gif'),
     og: url('og'),
@@ -332,7 +337,7 @@ async function admin(req: Request, env: Env, url: URL): Promise<Response> {
   return html(adminPage(results));
 }
 
-// ---------- Daily cleanup (expiry §16, stale drafts, old sessions) ----------
+// ---------- Hourly cleanup (expiry §16, stale drafts, old sessions) ----------
 
 export async function sweep(env: Env) {
   const t = now();
