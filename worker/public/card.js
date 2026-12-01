@@ -34,6 +34,20 @@ viewer.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') go(1);
   if (e.key === 'ArrowLeft') go(-1);
 });
+// Drag down to close, like the app.
+let startY = null;
+strip.addEventListener('touchstart', (e) => { startY = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+strip.addEventListener('touchmove', (e) => {
+  const dy = startY === null ? 0 : Math.max(0, e.touches[0].clientY - startY);
+  strip.style.transform = dy ? `translateY(${dy}px)` : '';
+  viewer.style.opacity = dy ? String(1 - Math.min(dy / 600, 0.5)) : '';
+}, { passive: true });
+strip.addEventListener('touchend', (e) => {
+  const dy = startY === null ? 0 : e.changedTouches[0].clientY - startY;
+  strip.style.transform = viewer.style.opacity = '';
+  startY = null;
+  if (dy > 120) viewer.close();
+});
 strip.addEventListener('scroll', () => {
   if (count) count.textContent = `${Math.round(strip.scrollLeft / strip.clientWidth) + 1} / ${strip.children.length}`;
 }, { passive: true });

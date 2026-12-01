@@ -3,6 +3,7 @@
 export type Card = {
   from: string;
   note: string;
+  address: string;
   stamp: string;
   city: string | null;
   postedAt: number;
@@ -56,7 +57,7 @@ ${env.APP_STORE_ID ? `<meta name="apple-itunes-app" content="app-id=${esc(env.AP
     `<img src="${n <= 2 ? c.photos[i].url : c.photos[i].thumb}" data-i="${i}" role="button" tabindex="0" alt="Photo ${i + 1} of ${n}, open it big" draggable="false">`).join('')}</div>`).join('')}</div></div>
 <div class="side back"><span class="label">Post card</span>
 <div class="note"><p class="hand${c.note.length > 160 ? ' long' : ''}">${esc(c.note)}</p><p class="hand sig">${esc(c.from)}</p></div>
-<div class="addr"><div class="stamp"><img src="/stamps/${esc(c.stamp)}.svg" alt=""></div>${postmark(c.city, postmarkDate(c.postedAt))}<i></i><i></i><i></i></div>
+<div class="addr"><div class="stamp"><img src="/stamps/${esc(c.stamp)}.svg" alt=""></div>${postmark(c.city, postmarkDate(c.postedAt))}${[0, 1, 2].map((i) => `<i class="hand">${esc(c.address.split('\n')[i] ?? '')}</i>`).join('')}</div>
 </div></div></div>
 <button class="turn" id="turn" type="button">Turn it over</button>
 <p class="hint">Tap a photo to look closer</p>

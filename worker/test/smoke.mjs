@@ -34,7 +34,7 @@ try {
   // Write → upload → publish.
   const created = await call('/v1/postcards', {
     method: 'POST', session: sara,
-    body: { from: 'Sara', note: 'Greetings from Lisbon! <script>', stamp: 'sun', postmarkCity: 'Lisbon', photoCount: 2, recipients: [{ channel: 'messages' }, { channel: 'link' }] },
+    body: { from: 'Sara', note: 'Greetings from Lisbon! <script>', address: 'Dear Olle,\n<b>Lund</b>', stamp: 'lighthouse', postmarkCity: 'Lisbon', photoCount: 2, recipients: [{ channel: 'messages' }, { channel: 'link' }] },
   });
   assert.equal(created.status, 200);
   const { id, uploads, deliveries } = created.json;
@@ -69,6 +69,14 @@ try {
   assert.ok(page.text.includes('og:image') && page.text.includes('noindex'));
   assert.ok(page.text.includes('Greetings from Lisbon! &#60;script&#62;'), 'note is escaped');
   assert.equal(page.text.match(/<img [^>]*data-i=/g).length, 2, 'collage shows every photo');
+  assert.ok(page.text.includes('Dear Olle,</i><i class="hand">&#60;b&#62;Lund'), 'address lines, escaped');
+  assert.ok(page.text.includes('/stamps/lighthouse.svg'), 'a paid stamp');
+  assert.equal((await call(`/v1/postcards/${id}`, { method: 'PATCH', session: olle, body: { note: 'x' } })).status, 404, 'only the sender edits');
+  assert.equal((await call(`/v1/postcards/${id}`, { method: 'PATCH', session: sara, body: { address: 'a\nb\nc\nd' } })).status, 400, 'three lines at most');
+  assert.equal((await call(`/v1/postcards/${id}`, { method: 'PATCH', session: sara, body: { note: 'Fixed the typo' } })).status, 200);
+  const edited = (await call(`/c/${token}.json`)).json;
+  assert.equal(edited.note, 'Fixed the typo');
+  assert.equal(edited.address, 'Dear Olle,\n<b>Lund</b>', 'untouched fields stay');
   assert.ok(Math.abs(card.expiresAt - card.postedAt - 365 * 86_400_000) < 1000, 'a year by default');
 
   // Mailbox: Olle claims, sender cannot claim own card.

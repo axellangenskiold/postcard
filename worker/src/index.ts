@@ -5,7 +5,9 @@ import { adminPage, messagePage, viewerPage, type Card } from './html';
 const DAY = 86_400_000;
 const CHANNELS = ['messages', 'whatsapp', 'link'];
 const LIFETIMES = [1, 7, 30, 365]; // days: a day, a week, a month, a year
-export const STAMPS = ['airmail', 'sun', 'mountain', 'city', 'flower', 'snow', 'leaf', 'heart'];
+// The last six are sold in the app (StoreKit).
+// ponytail: the phone decides whether you own a paid stamp; check with the App Store Server API if cheating on a 3 kr stamp ever matters.
+export const STAMPS = ['airmail', 'sun', 'mountain', 'city', 'flower', 'snow', 'leaf', 'heart', 'lighthouse', 'balloon', 'sailboat', 'moon', 'cactus', 'palm'];
 const ID = '([0-9A-Za-z]{22})';
 const now = () => Date.now();
 
@@ -91,6 +93,13 @@ function str(v: unknown, min: number, max: number): string {
   return v.trim();
 }
 
+/** The three address lines on the back of the card. */
+function address(v: unknown): string {
+  const s = str(v ?? '', 0, 120);
+  if (s.split('\n').length > 3) throw fail(400, 'address');
+  return s;
+}
+
 // ---------- API ----------
 
 async function api(req: Request, env: Env, url: URL): Promise<Response> {
@@ -117,6 +126,16 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
   if (path === '/v1/postcards' && method === 'POST') return create(req, env, me, url.origin);
   if ((m = path.match(new RegExp(`^/v1/postcards/${ID}/media/${ID}$`))) && method === 'PUT') return upload(req, env, me, m[1], m[2]);
   if ((m = path.match(new RegExp(`^/v1/postcards/${ID}/publish$`))) && method === 'POST') return publish(env, me, m[1]);
+  if ((m = path.match(new RegExp(`^/v1/postcards/${ID}$`))) && method === 'PATCH') {
+    // Fix the writing after it's posted (a typo, a forgotten line). Photos stay as they are.
+    const b = await body(req);
+    const note = b.note === undefined ? null : str(b.note, 0, 1000);
+    const addr = b.address === undefined ? null : address(b.address);
+    const r = await env.DB.prepare(
+      `UPDATE postcards SET note = COALESCE(?1, note), address = COALESCE(?2, address) WHERE id = ?3 AND sender_id = ?4 AND status != 'recalled'`,
+    ).bind(note, addr, m[1], me).run();
+    return r.meta.changes ? json({ ok: true }) : fail(404, 'not found');
+  }
   if ((m = path.match(new RegExp(`^/v1/postcards/${ID}$`))) && method === 'DELETE') {
     if (!(await env.DB.prepare('SELECT 1 FROM postcards WHERE id = ? AND sender_id = ?').bind(m[1], me).first())) return fail(404, 'not found');
     await recall(env, m[1]);
@@ -185,6 +204,7 @@ async function create(req: Request, env: Env, me: string, origin: string): Promi
   const b = await body(req);
   const from = str(b.from, 1, 40);
   const note = str(b.note ?? '', 0, 1000);
+  const addr = address(b.address);
   const stamp = STAMPS.includes(b.stamp) ? b.stamp : 'airmail';
   const city = b.postmarkCity ? str(b.postmarkCity, 1, 60) : null;
   const days = b.days ?? 365;
@@ -203,8 +223,8 @@ async function create(req: Request, env: Env, me: string, origin: string): Promi
   const rows = media.map((x) => ({ ...x, id: rid(), key: rid() + (x.kind === 'gif' ? '.gif' : '.jpg') }));
   const tokens = recipients.map(() => rid());
   await env.DB.batch([
-    env.DB.prepare('INSERT INTO postcards (id, sender_id, sender_name, note, stamp_id, postmark_city, status, created_at, lifetime_days) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(id, me, from, note, stamp, city, 'draft', t, days),
+    env.DB.prepare('INSERT INTO postcards (id, sender_id, sender_name, note, stamp_id, postmark_city, status, created_at, lifetime_days, address) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(id, me, from, note, stamp, city, 'draft', t, days, addr),
     ...rows.map((r) => env.DB.prepare('INSERT INTO media (id, postcard_id, kind, position, r2_key) VALUES (?, ?, ?, ?, ?)').bind(r.id, id, r.kind, r.position, r.key)),
     ...tokens.map((tok, i) => env.DB.prepare('INSERT INTO deliveries (token, postcard_id, channel, created_at) VALUES (?, ?, ?, ?)').bind(tok, id, recipients[i].channel, t)),
   ]);
@@ -261,7 +281,7 @@ async function recall(env: Env, id: string) {
   const { results } = await env.DB.prepare('SELECT r2_key FROM media WHERE postcard_id = ?').bind(id).all<{ r2_key: string }>();
   await deleteObjects(env, results.map((r) => r.r2_key));
   await env.DB.batch([
-    env.DB.prepare(`UPDATE postcards SET status = 'recalled', note = '', expires_at = COALESCE(expires_at, ?2) WHERE id = ?1`).bind(id, now() + 30 * DAY),
+    env.DB.prepare(`UPDATE postcards SET status = 'recalled', note = '', address = '', expires_at = COALESCE(expires_at, ?2) WHERE id = ?1`).bind(id, now() + 30 * DAY),
     env.DB.prepare('UPDATE deliveries SET recalled_at = ? WHERE postcard_id = ? AND recalled_at IS NULL').bind(now(), id),
     env.DB.prepare('DELETE FROM media WHERE postcard_id = ?').bind(id),
   ]);
@@ -271,9 +291,9 @@ async function recall(env: Env, id: string) {
 
 export async function loadCard(env: Env, token: string, origin: string): Promise<Card | { recalled: true } | null> {
   const c = await env.DB.prepare(
-    `SELECT p.id, p.sender_name, p.note, p.stamp_id, p.postmark_city, p.status, p.published_at, p.expires_at, d.recalled_at
+    `SELECT p.id, p.sender_name, p.note, p.address, p.stamp_id, p.postmark_city, p.status, p.published_at, p.expires_at, d.recalled_at
      FROM deliveries d JOIN postcards p ON p.id = d.postcard_id WHERE d.token = ?`,
-  ).bind(token).first<{ id: string; sender_name: string; note: string; stamp_id: string; postmark_city: string | null; status: string; published_at: number; expires_at: number; recalled_at: number | null }>();
+  ).bind(token).first<{ id: string; sender_name: string; note: string; address: string; stamp_id: string; postmark_city: string | null; status: string; published_at: number; expires_at: number; recalled_at: number | null }>();
   if (!c || c.status === 'draft') return null;
   if (c.expires_at < now()) return null; // past its time; the hourly sweep deletes the files
   if (c.status === 'recalled' || c.recalled_at) return { recalled: true };
@@ -283,6 +303,7 @@ export async function loadCard(env: Env, token: string, origin: string): Promise
   return {
     from: c.sender_name,
     note: c.note,
+    address: c.address,
     stamp: c.stamp_id,
     city: c.postmark_city,
     postedAt: c.published_at,
