@@ -51,9 +51,9 @@ struct CardThumb: View {
                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay(alignment: .topTrailing) { StampView(id: card.content.stamp, width: 24).padding(6) }
                 .shadow(color: .black.opacity(0.15), radius: 6, y: 4)
-                .saturation(card.recalled ? 0 : 1)
+                .saturation(card.recalled || card.expired ? 0 : 1)
             VStack(alignment: .leading, spacing: 1) {
-                Text(card.recalled ? "Recalled" : caption).font(.footnote.weight(.medium)).lineLimit(1)
+                Text(card.recalled ? "Recalled" : card.expired ? "Expired" : caption).font(.footnote.weight(.medium)).lineLimit(1)
                 Text(card.content.date, format: .dateTime.day().month()).font(.caption).foregroundStyle(Theme.muted)
             }
             .foregroundStyle(Theme.ink)
@@ -78,7 +78,11 @@ struct CardDetailView: View {
             if let card = store.card(id) {
                 VStack(alignment: .leading, spacing: 24) {
                     CardView(content: card.content, photos: photos, flipped: $flipped)
-                    Text("Tap the card to turn it over").font(.footnote).foregroundStyle(Theme.muted).frame(maxWidth: .infinity)
+                    TurnOver(flipped: $flipped).frame(maxWidth: .infinity)
+                    if let expires = card.expires, !card.recalled {
+                        Text(card.expired ? "Expired on \(expires.formatted(date: .long, time: .omitted)). The links no longer open." : "The links work until \(expires.formatted(date: .long, time: .omitted)).")
+                            .font(.footnote).foregroundStyle(Theme.muted)
+                    }
                     if card.box == .shoebox { recipients(card) }
                     if let message { Text(message).font(.footnote).foregroundStyle(Theme.muted) }
                 }
@@ -108,13 +112,13 @@ struct CardDetailView: View {
 
     private func recipients(_ card: LocalCard) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(card.recalled ? "Recalled" : "Posted to").font(Theme.serif(.title3))
+            Text(card.recalled ? "Recalled" : card.expired ? "Was posted to" : "Posted to").font(Theme.serif(.title3))
             ForEach(card.recipients) { r in
                 HStack {
                     Image(systemName: r.channel.symbol).frame(width: 22).foregroundStyle(Theme.muted)
                     Text(r.name)
                     Spacer()
-                    if let link = r.link, !card.recalled {
+                    if let link = r.link, !card.recalled, !card.expired {
                         ShareLink(item: link) { Image(systemName: "square.and.arrow.up") }
                             .accessibilityLabel("Hand-deliver \(r.name)’s link")
                     }
@@ -128,7 +132,7 @@ struct CardDetailView: View {
     @ToolbarContentBuilder private func menu(_ card: LocalCard) -> some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
-                if card.box == .shoebox, !card.recalled {
+                if card.box == .shoebox, !card.recalled, !card.expired {
                     Button("Recall", systemImage: "arrow.uturn.backward", role: .destructive) { confirmRecall = true }
                 }
                 if card.box == .mailbox {

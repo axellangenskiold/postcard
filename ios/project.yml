@@ -47,6 +47,7 @@ targets:
         UIAppFonts: [Caveat.ttf]
         PostcardAPI: $(API_BASE)
         PostcardAppGroup: $(APP_GROUP)
+        NSContactsUsageDescription: To find the people you post to. Your contacts never leave your phone.
         ITSAppUsesNonExemptEncryption: false
         NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
         CFBundleURLTypes:

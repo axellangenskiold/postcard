@@ -63,7 +63,7 @@ enum Mailbox {
         for token in server.tokens where !local.contains(where: { $0.token == token }) {
             guard let card = try? await Remote.card(token) else { continue }
             let photos = await Remote.photos(card).compactMap { $0.jpegData(compressionQuality: 0.9) }
-            store.save(LocalCard(box: .mailbox, content: card.content, photoCount: 0, token: token), photos: photos)
+            store.save(LocalCard(box: .mailbox, content: card.content, photoCount: 0, token: token, expires: card.expires), photos: photos)
             added += 1
         }
         // Gone from the server list: recalled or blocked → remove. Merely expired (404) → you keep your copy.
@@ -126,6 +126,9 @@ struct HomeView: View {
                                     ForEach(desk) { card in
                                         NavigationLink(value: card.serverId == nil ? Route.address(card.id) : Route.posting(card.id)) {
                                             CardThumb(card: card).frame(width: 150)
+                                        }
+                                        .contextMenu {
+                                            Button("Throw it away", systemImage: "trash", role: .destructive) { store.throwAway(card) }
                                         }
                                     }
                                 }

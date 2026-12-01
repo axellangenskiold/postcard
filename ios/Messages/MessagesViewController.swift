@@ -44,7 +44,7 @@ private struct BubbleCard: View {
 
     var body: some View {
         Group {
-            if let card { CardView(content: card.content, photos: photos, flipped: $flipped) } else { Theme.card }
+            if let card { CardView(content: card.content, photos: photos, flipped: $flipped, zoomable: false) } else { Theme.card }
         }
         .task {
             card = try? await Remote.card(token)

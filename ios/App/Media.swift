@@ -43,13 +43,13 @@ enum Media {
 
     // MARK: - The little card that plays in the chat (§15.2)
 
-    /// ≤ 600 KB, 480 px wide, loops. Holds on each photo with a short crossfade between them.
+    /// ≤ 600 KB, 480 px wide, loops. Opens on the whole collage, then holds on each photo with a short crossfade between them.
     @MainActor static func gif(_ content: CardContent, photos: [UIImage]) -> Data {
         let shown = Array(photos.prefix(4))
         var frames: [(CGImage, Double)] = []
         var crossfades = shown.count > 1
         func render() -> Data {
-            frames = []
+            frames = photos.count > 1 ? [(frame(CollageFrame(content: content, photos: photos)), 2.5)] : []
             for (i, photo) in shown.enumerated() {
                 frames.append((frame(GIFFrame(content: content, photo: photo, next: nil, t: 0)), shown.count > 1 ? 1.5 : 10))
                 if crossfades {
@@ -79,8 +79,8 @@ enum Media {
     }
 
     /// 1200×630 link preview for WhatsApp and friends (§15.3).
-    @MainActor static func preview(_ content: CardContent, cover: UIImage) -> Data {
-        let r = ImageRenderer(content: PreviewImage(content: content, cover: cover))
+    @MainActor static func preview(_ content: CardContent, photos: [UIImage]) -> Data {
+        let r = ImageRenderer(content: PreviewImage(content: content, photos: photos))
         r.scale = 1
         r.isOpaque = true
         return encode(r.cgImage!, quality: 0.82) ?? Data()
@@ -112,15 +112,28 @@ private struct GIFFrame: View {
     }
 }
 
+/// The GIF's first frame: the whole card front, as the collage.
+private struct CollageFrame: View {
+    let content: CardContent
+    let photos: [UIImage]
+
+    var body: some View {
+        CardFront(photos: photos, width: 480)
+            .overlay(alignment: .topTrailing) { StampView(id: content.stamp, width: 62).padding(.top, 20).padding(.trailing, 22) }
+            .frame(width: 480, height: 320)
+            .environment(\.colorScheme, .light)
+    }
+}
+
 private struct PreviewImage: View {
     let content: CardContent
-    let cover: UIImage
+    let photos: [UIImage]
 
     var body: some View {
         VStack(spacing: 18) {
             ZStack(alignment: .topTrailing) {
                 Theme.card
-                Image(uiImage: cover).resizable().scaledToFill().frame(width: 618, height: 396).clipped().padding(14)
+                CardFront(photos: photos, width: 646)
                 StampView(id: content.stamp, width: 86).padding(.top, 26).padding(.trailing, 28)
             }
             .frame(width: 646, height: 424)

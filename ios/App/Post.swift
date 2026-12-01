@@ -23,16 +23,17 @@ import SwiftUI
         stamping = true; error = nil
         defer { stamping = false }
         let photos = store.photoData(card)
-        let small = photos.prefix(4).compactMap { Media.jpeg($0, maxPixel: 640) }.compactMap(UIImage.init(data:))
-        guard !photos.isEmpty, let cover = small.first else { error = "This card’s photos went missing."; return }
+        let small = photos.compactMap { Media.jpeg($0, maxPixel: 640) }.compactMap(UIImage.init(data:))
+        guard !photos.isEmpty, !small.isEmpty else { error = "This card’s photos went missing."; return }
         card.content.date = .now
         let gif = Media.gif(card.content, photos: small)
-        let og = Media.preview(card.content, cover: cover)
-        let thumbs = photos.map { Media.jpeg($0, maxPixel: 400) ?? $0 }
+        let og = Media.preview(card.content, photos: small)
+        let thumbs = photos.map { Media.jpeg($0, maxPixel: 800) ?? $0 } // the web collage's tiles
+        let days = card.content.days ?? 365
 
         var body: [String: Any] = [
             "from": card.content.from, "note": card.content.note, "stamp": card.content.stamp,
-            "photoCount": photos.count, "recipients": card.recipients.map { ["channel": $0.channel.rawValue] },
+            "photoCount": photos.count, "days": days, "recipients": card.recipients.map { ["channel": $0.channel.rawValue] },
         ]
         if let city = card.content.city { body["postmarkCity"] = city }
         do {
@@ -54,6 +55,7 @@ import SwiftUI
             try? gif.write(to: store.gifURL(card), options: .atomic)
             for (i, d) in created.deliveries.enumerated() { card.recipients[i].link = d.url }
             card.serverId = created.id
+            card.expires = .now.addingTimeInterval(Double(days) * 86_400)
             store.save(card)
         } catch {
             self.error = error.localizedDescription

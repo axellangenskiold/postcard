@@ -22,10 +22,12 @@ struct RemoteCard: Decodable {
     let postedAt: Double
     let photos: [Photo]
     let og: URL
+    let expiresAt: Double?
 
     var content: CardContent {
         CardContent(from: from, note: note, stamp: stamp, city: city, date: Date(timeIntervalSince1970: postedAt / 1000))
     }
+    var expires: Date? { expiresAt.map { Date(timeIntervalSince1970: $0 / 1000) } }
 }
 
 enum Remote {
@@ -80,7 +82,10 @@ struct ViewerView: View {
                         .offset(y: arrived ? 0 : 80)
                         .rotationEffect(.degrees(arrived ? 0 : -5))
                         .opacity(arrived ? 1 : 0)
-                    Text("Tap the card to turn it over").font(.footnote).foregroundStyle(Theme.muted)
+                    TurnOver(flipped: $flipped)
+                    if let expires = card.expires {
+                        Text("Here until \(expires.formatted(date: .long, time: .omitted))").font(.footnote).foregroundStyle(Theme.muted)
+                    }
                 }
                 .padding()
             } else if let failure {
@@ -103,6 +108,24 @@ struct ViewerView: View {
             } catch {
                 failure = error as? Remote.Failure ?? .offline
             }
+        }
+    }
+}
+
+/// Turns the card over, plus the hint that photos open full screen.
+struct TurnOver: View {
+    @Binding var flipped: Bool
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Button { flipped.toggle() } label: {
+                Label(flipped ? "See the photos" : "Turn it over", systemImage: "arrow.trianglehead.2.clockwise.rotate.90")
+                    .font(.subheadline.weight(.medium))
+                    .padding(.vertical, 10).padding(.horizontal, 18)
+                    .background(Theme.surface, in: Capsule())
+            }
+            .foregroundStyle(Theme.ink)
+            if !flipped { Text("Tap a photo to look closer").font(.footnote).foregroundStyle(Theme.muted) }
         }
     }
 }

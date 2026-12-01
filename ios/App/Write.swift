@@ -15,9 +15,12 @@ struct WriteView: View {
     @State private var city = ""
     @State private var flipped = false
     @State private var loading = false
+    @State private var confirmThrow = false
+    @AppStorage("days") private var days = 365 // remembers your last choice
+    @Environment(\.dismiss) private var dismiss
 
     private var content: CardContent {
-        CardContent(from: name, note: note, stamp: stamp, city: city.isEmpty ? nil : city, date: .now)
+        CardContent(from: name, note: note, stamp: stamp, city: city.isEmpty ? nil : city, date: .now, days: days)
     }
 
     var body: some View {
@@ -38,7 +41,16 @@ struct WriteView: View {
                     }
                     .padding(.horizontal, 4)
 
-                if flipped { back } else { front }
+                if flipped {
+                    HStack {
+                        Text(note.count > 300 ? "A little long for a postcard" : "Short and sweet, like a real postcard")
+                        Spacer()
+                        Text("\(note.count)/300").monospacedDigit()
+                    }
+                    .font(.footnote).foregroundStyle(note.count > 300 ? Theme.red : Theme.muted)
+                }
+                photoGrid
+                details
             }
             .padding(20)
         }
@@ -49,7 +61,7 @@ struct WriteView: View {
         .safeAreaInset(edge: .bottom) {
             HStack(spacing: 12) {
                 Button { flipped.toggle() } label: {
-                    Label(flipped ? "Photos" : "Back", systemImage: "arrow.trianglehead.2.clockwise.rotate.90")
+                    Label(flipped ? "Photos" : "Write", systemImage: "arrow.trianglehead.2.clockwise.rotate.90")
                         .padding(.vertical, 15).padding(.horizontal, 18)
                         .background(Theme.card, in: Capsule())
                         .foregroundStyle(Theme.cardInk)
@@ -64,59 +76,65 @@ struct WriteView: View {
             .background(Theme.paper.opacity(0.95))
         }
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Throw it away", systemImage: "trash") { images.isEmpty && note.isEmpty ? dismiss() : (confirmThrow = true) }
+            }
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 Button("Done") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
             }
         }
+        .confirmationDialog("Throw this postcard away?", isPresented: $confirmThrow, titleVisibility: .visible) {
+            Button("Throw it away", role: .destructive) { dismiss() }
+        }
         .onChange(of: picked) { _, items in Task { await load(items) } }
         .sensoryFeedback(.impact(weight: .light), trigger: images.count)
     }
 
-    private var front: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if !images.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 10) {
-                        ForEach(images.indices, id: \.self) { i in
-                            Image(uiImage: images[i]).resizable().scaledToFill()
-                                .frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: 8))
-                                .overlay(alignment: .bottom) {
-                                    if i == 0 { Text("Cover").font(.caption2.bold()).padding(.horizontal, 6).padding(.vertical, 2).background(.ultraThinMaterial, in: Capsule()).padding(4) }
-                                }
-                                .draggable(String(i)) { Image(uiImage: images[i]).resizable().scaledToFill().frame(width: 64, height: 64) }
-                                .dropDestination(for: String.self) { items, _ in
-                                    guard let from = items.first.flatMap(Int.init), from != i else { return false }
-                                    move(from, to: i)
-                                    return true
-                                }
-                                .contextMenu {
-                                    Button("Make it the cover", systemImage: "star") { move(i, to: 0) }
-                                    Button("Remove", systemImage: "trash", role: .destructive) { photos.remove(at: i); images.remove(at: i) }
-                                }
-                                .accessibilityLabel(i == 0 ? "Cover photo" : "Photo \(i + 1)")
+    /// Every photo at once. Drag one onto another to reorder; the first is the cover.
+    private var photoGrid: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Photos").font(.subheadline.weight(.medium))
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                ForEach(images.indices, id: \.self) { i in
+                    Color.clear.aspectRatio(1, contentMode: .fit)
+                        .overlay(Image(uiImage: images[i]).resizable().scaledToFill())
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                        .overlay(alignment: .bottom) {
+                            if i == 0 { Text("Cover").font(.caption2.bold()).padding(.horizontal, 6).padding(.vertical, 2).background(.ultraThinMaterial, in: Capsule()).padding(4) }
                         }
-                    }
+                        .draggable(String(i)) { Image(uiImage: images[i]).resizable().scaledToFill().frame(width: 72, height: 72) }
+                        .dropDestination(for: String.self) { items, _ in
+                            guard let from = items.first.flatMap(Int.init), from != i else { return false }
+                            move(from, to: i)
+                            return true
+                        }
+                        .contextMenu {
+                            Button("Make it the cover", systemImage: "star") { move(i, to: 0) }
+                            Button("Remove", systemImage: "trash", role: .destructive) { photos.remove(at: i); images.remove(at: i) }
+                        }
+                        .accessibilityLabel(i == 0 ? "Cover photo" : "Photo \(i + 1)")
                 }
+                if images.count < 10 {
+                    PhotosPicker(selection: $picked, maxSelectionCount: 10, matching: .images) {
+                        RoundedRectangle(cornerRadius: 8)
+                            .strokeBorder(Theme.muted.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                            .aspectRatio(1, contentMode: .fit)
+                            .overlay(Image(systemName: "plus").font(.title3).foregroundStyle(Theme.muted))
+                    }
+                    .accessibilityLabel(images.isEmpty ? "Choose photos" : "Choose photos again")
+                }
+            }
+            if images.count > 1 {
                 Text("Drag to reorder. The first photo is the cover.").font(.footnote).foregroundStyle(Theme.muted)
             }
-            PhotosPicker(selection: $picked, maxSelectionCount: 10, matching: .images) {
-                Label(images.isEmpty ? "Choose photos" : "Choose different photos", systemImage: "photo.on.rectangle")
-            }
-            .foregroundStyle(Theme.ink)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .foregroundStyle(Theme.ink)
     }
 
-    private var back: some View {
+    private var details: some View {
         VStack(alignment: .leading, spacing: 18) {
-            HStack {
-                Text(note.count > 300 ? "A little long for a postcard" : "Short and sweet, like a real postcard")
-                Spacer()
-                Text("\(note.count)/300").monospacedDigit()
-            }
-            .font(.footnote).foregroundStyle(note.count > 300 ? Theme.red : Theme.muted)
-
             VStack(alignment: .leading, spacing: 10) {
                 Text("Add a stamp").font(.subheadline.weight(.medium))
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -153,6 +171,18 @@ struct WriteView: View {
                     .padding(12).background(Theme.card, in: RoundedRectangle(cornerRadius: 10))
                     .foregroundStyle(Theme.cardInk)
                 Text("City only, never an exact place.").font(.footnote).foregroundStyle(Theme.muted)
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("How long should it last?").font(.subheadline.weight(.medium))
+                Picker("How long it lasts", selection: $days) {
+                    Text("A day").tag(1)
+                    Text("A week").tag(7)
+                    Text("A month").tag(30)
+                    Text("A year").tag(365)
+                }
+                .pickerStyle(.segmented)
+                Text("Then the link stops working and the photos are deleted.").font(.footnote).foregroundStyle(Theme.muted)
             }
         }
         .foregroundStyle(Theme.ink)
@@ -196,6 +226,8 @@ struct AddressView: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var card: LocalCard?
+    @State private var choosing = false
+    @State private var confirmThrow = false
 
     var body: some View {
         List {
@@ -226,14 +258,24 @@ struct AddressView: View {
                         }
                     }
                     .onDelete { self.card?.recipients.remove(atOffsets: $0) }
-                    Button("Add from your address book", systemImage: "person.crop.circle.badge.plus") { Task { await addContacts() } }
-                    Button("Hand-deliver a link", systemImage: "link") {
+                    Button("Add from your address book", systemImage: "person.crop.circle.badge.plus") { choosing = true }
+                    Button {
                         self.card?.recipients.append(Recipient(name: "A friend", channel: .link))
+                    } label: {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Hand-deliver a link")
+                                Text("Get a link and send it yourself, in any app").font(.caption).foregroundStyle(Theme.muted)
+                            }
+                        } icon: { Image(systemName: "link") }
                     }
                 } header: {
                     Text("Who’s it for?").font(Theme.serif(.title3)).foregroundStyle(Theme.ink).textCase(nil)
                 } footer: {
                     Text("Each person gets their own postcard, posted from your phone. Nothing goes out until you tap send.")
+                }
+                Section {
+                    Button("Throw it away", systemImage: "trash", role: .destructive) { confirmThrow = true }
                 }
             }
         }
@@ -248,25 +290,19 @@ struct AddressView: View {
                 .opacity(card?.recipients.isEmpty != false ? 0.5 : 1)
                 .padding(.horizontal, 20).padding(.vertical, 10)
         }
-        .toolbar {
-            Menu {
-                Button("Throw it away", systemImage: "trash", role: .destructive) {
-                    if let card { store.delete(card) }
-                    dismiss()
-                }
-            } label: { Image(systemName: "ellipsis.circle") }
+        .confirmationDialog("Throw this postcard away?", isPresented: $confirmThrow, titleVisibility: .visible) {
+            Button("Throw it away", role: .destructive) {
+                if let card { store.throwAway(card) }
+                dismiss()
+            }
+        }
+        .sheet(isPresented: $choosing) {
+            AddressBookView(initial: Set(card?.recipients.compactMap(\.contactId) ?? [])) { added, removed in
+                card?.recipients.removeAll { $0.contactId.map(removed.contains) ?? false }
+                card?.recipients += added.map(Recipient.init)
+            }
         }
         .onAppear { card = store.card(id) }
         .onChange(of: card) { _, card in if let card { store.save(card) } }
-    }
-
-    private func addContacts() async {
-        for c in await Sheets.shared.pickContacts() where card?.recipients.contains(where: { $0.contactId == c.identifier }) == false {
-            let mobile = c.phoneNumbers.first { [CNLabelPhoneNumberMobile, CNLabelPhoneNumberiPhone].contains($0.label ?? "") } ?? c.phoneNumbers.first
-            let phone = mobile?.value.stringValue
-            let name = c.givenName.isEmpty ? (CNContactFormatter.string(from: c, style: .fullName) ?? "A friend") : c.givenName
-            card?.recipients.append(Recipient(contactId: c.identifier, name: name, phone: phone,
-                                              channel: Memory.channel(for: c.identifier) ?? (phone == nil ? .link : .messages)))
-        }
     }
 }

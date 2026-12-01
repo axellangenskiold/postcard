@@ -40,6 +40,9 @@ struct LocalCard: Codable, Identifiable, Hashable {
     var recipients: [Recipient] = []
     var token: String?             // mailbox cards: the link it arrived with
     var recalled = false
+    var expires: Date? = nil       // when the links stop working (the sender's choice)
+
+    var expired: Bool { expires.map { $0 < .now } ?? false }
 }
 
 /// Cards live as plain files: Cards/<id>/card.json + 0.jpg, 1.jpg… in the app group container.
@@ -56,6 +59,8 @@ struct LocalCard: Codable, Identifiable, Hashable {
         let folders = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []
         cards = folders.compactMap { try? JSONDecoder().decode(LocalCard.self, from: Data(contentsOf: $0.appending(path: "card.json"))) }
             .sorted { $0.content.date > $1.content.date }
+        // A card lasts as long as its sender chose: received copies go when it does.
+        for card in cards where card.box == .mailbox && card.expired { delete(card) }
     }
 
     func cards(in box: LocalCard.Box) -> [LocalCard] { cards.filter { $0.box == box } }
@@ -89,6 +94,12 @@ struct LocalCard: Codable, Identifiable, Hashable {
         cards.removeAll { $0.id == card.id }
     }
 
+    /// Throw away a card from your desk: forget it here and stop its links working, in case any went out.
+    func throwAway(_ card: LocalCard) {
+        delete(card)
+        if let id = card.serverId { Task { let _: API.OK? = try? await API.call("DELETE", "v1/postcards/\(id)") } }
+    }
+
     func deleteAll() {
         cards.forEach(delete)
     }
@@ -105,6 +116,22 @@ enum Memory {
         var all = UserDefaults.standard.dictionary(forKey: "channels") ?? [:]
         all[contactId] = channel.rawValue
         UserDefaults.standard.set(all, forKey: "channels")
+        var posts = UserDefaults.standard.dictionary(forKey: "posts") ?? [:]
+        posts[contactId] = [((posts[contactId] as? [Double])?.first ?? 0) + 1, Date.now.timeIntervalSince1970]
+        UserDefaults.standard.set(posts, forKey: "posts")
+    }
+
+    /// How much you post to someone: the number of cards, fading over the months since the last one.
+    /// ponytail: all-time count + last date; keep per-card dates if old habits linger too long.
+    static func score(_ contactId: String) -> Double {
+        guard let p = UserDefaults.standard.dictionary(forKey: "posts")?[contactId] as? [Double], p.count == 2 else { return 0 }
+        return p[0] / (1 + (Date.now.timeIntervalSince1970 - p[1]) / 86_400 / 30)
+    }
+
+    /// People you starred in the address book.
+    static var favourites: Set<String> {
+        get { Set(UserDefaults.standard.stringArray(forKey: "favourites") ?? []) }
+        set { UserDefaults.standard.set(Array(newValue), forKey: "favourites") }
     }
 
     /// Contacts known to have Postcard, because they saved a card you posted them (§18).

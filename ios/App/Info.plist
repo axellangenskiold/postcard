@@ -38,6 +38,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSContactsUsageDescription</key>
+	<string>To find the people you post to. Your contacts never leave your phone.</string>
 	<key>PostcardAPI</key>
 	<string>$(API_BASE)</string>
 	<key>PostcardAppGroup</key>

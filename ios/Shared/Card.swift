@@ -6,6 +6,7 @@ struct CardContent: Codable, Hashable {
     var stamp: String
     var city: String?
     var date: Date
+    var days: Int? = nil  // how long it lasts once posted; nil = a year
 }
 
 enum Stamps {
@@ -21,20 +22,23 @@ enum Stamps {
     }
 }
 
-/// The postcard: photos on the front, note + stamp + postmark on the back. Tap to flip (§4.5).
+/// The postcard: a collage of photos on the front, note + stamp + postmark on the back.
+/// Tap a photo to see them full screen; tap the paper (or the back) to turn it over (§4.5).
 struct CardView: View {
     let content: CardContent
     let photos: [UIImage]
     @Binding var flipped: Bool
     var note: Binding<String>? = nil  // set while writing on the back
     var tapToFlip = true
+    var zoomable = true               // false in the Messages transcript, which can't present full screen
+    @State private var viewing: Int?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { g in
             let w = g.size.width
             ZStack {
-                CardFront(photos: photos, width: w)
+                CardFront(photos: photos, width: w, onTap: zoomable && !flipped && !photos.isEmpty ? { viewing = $0 } : nil)
                     .modifier(FlipSide(angle: flipped ? 180 : 0, flat: reduceMotion, width: w))
                 CardBack(content: content, note: note, width: w)
                     .modifier(FlipSide(angle: flipped ? 0 : -180, flat: reduceMotion, width: w))
@@ -45,12 +49,40 @@ struct CardView: View {
         .contentShape(Rectangle())
         .onTapGesture { if tapToFlip { flipped.toggle() } }
         .sensoryFeedback(.impact(weight: .light), trigger: flipped)
-        .accessibilityElement(children: note == nil ? .ignore : .contain)
+        .accessibilityElement(children: note == nil && flipped ? .ignore : .contain)
         .accessibilityLabel(flipped
             ? "Back of the postcard from \(content.from): \(content.note)"
             : "Postcard from \(content.from), \(photos.count) photo\(photos.count == 1 ? "" : "s")")
-        .accessibilityHint(tapToFlip ? "Double tap to turn it over" : "")
-        .accessibilityAddTraits(tapToFlip ? .isButton : [])
+        .fullScreenCover(isPresented: Binding(get: { viewing != nil }, set: { if !$0 { viewing = nil } })) {
+            PhotoPager(photos: photos, page: viewing ?? 0)
+        }
+    }
+}
+
+/// The photos full screen: swipe through them, close to go back to the card.
+struct PhotoPager: View {
+    let photos: [UIImage]
+    @State var page: Int
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        TabView(selection: $page) {
+            ForEach(photos.indices, id: \.self) { i in
+                Image(uiImage: photos[i]).resizable().scaledToFit()
+                    .tag(i)
+                    .accessibilityLabel("Photo \(i + 1) of \(photos.count)")
+            }
+        }
+        .tabViewStyle(.page(indexDisplayMode: photos.count > 1 ? .always : .never))
+        .background(Color.black.ignoresSafeArea())
+        .overlay(alignment: .topTrailing) {
+            Button { dismiss() } label: {
+                Image(systemName: "xmark").font(.headline).padding(12).background(.ultraThinMaterial, in: Circle())
+            }
+            .foregroundStyle(.white)
+            .padding()
+            .accessibilityLabel("Close")
+        }
     }
 }
 
@@ -74,27 +106,44 @@ private struct FlipSide: ViewModifier, Animatable {
     }
 }
 
+/// The front: the photos laid out like prints on a card. Mirrors groups() in worker/src/html.ts.
 struct CardFront: View {
     let photos: [UIImage]
     let width: CGFloat
-    @State private var page = 0
+    var onTap: ((Int) -> Void)? = nil
+
+    /// 1–2 photos side by side, 3 as one big and two stacked, 4+ in two rows (the bottom row gets the odd one).
+    static func groups(_ n: Int) -> [[Int]] {
+        let all = Array(0..<n)
+        return n == 3 ? [[0], [1, 2]] : n < 3 ? [all] : [Array(all[..<(n / 2)]), Array(all[(n / 2)...])]
+    }
 
     var body: some View {
-        ZStack {
-            Theme.card
-            TabView(selection: $page) {
-                ForEach(photos.indices, id: \.self) { i in
-                    Color.clear
-                        .overlay(Image(uiImage: photos[i]).resizable().scaledToFill())
-                        .clipped()
-                        .tag(i)
-                        .accessibilityLabel("Photo \(i + 1) of \(photos.count)")
+        let gap = width * 0.012, pad = width * 0.016, three = photos.count == 3
+        let outer = three ? AnyLayout(HStackLayout(spacing: gap)) : AnyLayout(VStackLayout(spacing: gap))
+        let inner = three ? AnyLayout(VStackLayout(spacing: gap)) : AnyLayout(HStackLayout(spacing: gap))
+        let groups = Self.groups(photos.count)
+        outer {
+            ForEach(groups.indices, id: \.self) { g in
+                inner {
+                    ForEach(groups[g], id: \.self) { i in
+                        Color.clear
+                            .overlay(Image(uiImage: photos[i]).resizable().scaledToFill())
+                            .clipShape(RoundedRectangle(cornerRadius: width * 0.004))
+                            .contentShape(Rectangle())
+                            .onTapGesture { onTap?(i) }
+                            .allowsHitTesting(onTap != nil) // otherwise the tap turns the card over
+                            .accessibilityElement()
+                            .accessibilityLabel("Photo \(i + 1) of \(photos.count)")
+                            .accessibilityAddTraits(onTap != nil ? .isButton : [])
+                    }
                 }
+                .frame(width: three && g == 0 ? (width - 2 * pad - gap) * 0.58 : nil)
             }
-            .tabViewStyle(.page(indexDisplayMode: photos.count > 1 ? .always : .never))
-            RadialGradient(colors: [.clear, .black.opacity(0.16)], center: .center, startRadius: width * 0.3, endRadius: width * 0.75)
-                .allowsHitTesting(false)
         }
+        .padding(pad)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.card)
     }
 }
 
