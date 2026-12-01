@@ -41,20 +41,36 @@ final class PostcardFlowTests: XCTestCase {
         app.buttons["mountain stamp"].tap()
         let city = app.textFields["City (optional)"]
         if (city.value as? String)?.isEmpty ?? true || city.value as? String == "City (optional)" { city.tap(); city.typeText("Lisbon\n") }
+        app.buttons["A week"].tap()
         shot("04-back")
 
         app.buttons["Address it"].tap()
-        XCTAssertTrue(app.buttons["Hand-deliver a link"].waitForExistence(timeout: 5))
-        app.buttons["Hand-deliver a link"].tap()
-        app.buttons["Hand-deliver a link"].tap()
-        shot("05-address")
+        // The address book (contacts access granted up front: xcrun simctl privacy booted grant contacts <bundle id>).
+        app.buttons["Add from your address book"].tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap(); search.typeText("Kate")
+        let kate = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Kate Bell'")).firstMatch
+        XCTAssertTrue(kate.waitForExistence(timeout: 5), "search finds Kate")
+        kate.tap()
+        if app.buttons["Add Kate Bell to favourites"].exists { app.buttons["Add Kate Bell to favourites"].tap() } // starred in an earlier run
+        XCTAssertTrue(app.buttons["Remove Kate Bell from favourites"].exists)
+        shot("05-address-book")
+        app.buttons["Done"].tap()
+
+        let handDeliver = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Hand-deliver a link'")).firstMatch
+        XCTAssertTrue(handDeliver.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Kate"].exists, "Kate is on the card")
+        handDeliver.tap()
+        handDeliver.tap()
+        shot("06-address")
         app.buttons["Post it"].tap()
 
-        // Two hand-delivered links: share sheet → Copy, twice.
-        for _ in 0..<2 {
+        // Kate (Messages, which the simulator can't send, so the share sheet) and two hand-delivered links: Copy, three times.
+        for _ in 0..<3 {
             let post = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Post to'")).firstMatch
             XCTAssertTrue(post.waitForExistence(timeout: 30), "upload finished and queue shown")
-            shot("06-queue")
+            shot("07-queue")
             post.tap()
             let copy = app.descendants(matching: .any).matching(identifier: "Copy").firstMatch
             if !copy.waitForExistence(timeout: 10) { print(app.debugDescription) }
@@ -62,25 +78,31 @@ final class PostcardFlowTests: XCTestCase {
         }
         XCTAssertTrue(app.staticTexts["Posted!"].waitForExistence(timeout: 10))
         sleep(2)
-        shot("07-posted")
+        shot("08-posted")
         app.buttons["Done"].tap()
 
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Your shoebox'")).firstMatch.tap()
-        let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'To A friend'")).firstMatch
+        let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'To Kate'")).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 5))
-        shot("08-shoebox")
+        shot("09-shoebox")
         card.tap()
+        let photo = app.buttons["Photo 2 of 4"]
+        XCTAssertTrue(photo.waitForExistence(timeout: 5), "the collage")
+        shot("10-detail")
+        photo.tap()
+        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5), "photos full screen")
+        app.swipeLeft()
+        shot("11-photos")
+        app.buttons["Close"].tap()
+        app.buttons["Turn it over"].tap()
         sleep(1)
-        shot("09-detail")
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Postcard from'")).firstMatch.tap()
-        sleep(1)
-        shot("10-detail-back")
+        shot("12-detail-back")
 
         // Open a postcard link (seeded by the test script) like a recipient with the app.
         if let token = ProcessInfo.processInfo.environment["CARD_TOKEN"] {
             app.open(URL(string: "postcard://c/\(token)")!)
             sleep(4)
-            shot("11-viewer")
+            shot("13-viewer")
         }
     }
 }

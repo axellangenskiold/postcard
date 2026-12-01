@@ -47,14 +47,16 @@ struct AddressBookView: View {
             .scrollContentBackground(.hidden)
             .background(Theme.paper.ignoresSafeArea())
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search your address book")
+            .searchPresentationToolbarBehavior(.avoidHidingContent) // keep Done while searching
             .safeAreaInset(edge: .top) {
-                Picker("Show", selection: $favouritesOnly) {
-                    Text("Favourites").tag(true)
-                    Text("Everyone").tag(false)
+                if search.isEmpty {
+                    Picker("Show", selection: $favouritesOnly) {
+                        Text("Favourites").tag(true)
+                        Text("Everyone").tag(false)
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal, 20).padding(.bottom, 6)
                 }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 20).padding(.bottom, 6)
-                .opacity(search.isEmpty ? 1 : 0)
             }
             .navigationTitle("Who’s it for?")
             .navigationBarTitleDisplayMode(.inline)

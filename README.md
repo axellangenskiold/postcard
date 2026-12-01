@@ -3,7 +3,7 @@
 The anti-social social media app. No feed, no likes, no followers. Just postcards, posted to the people you care about.
 
 ```
-worker/   Cloudflare Worker: JSON API, web viewer, media, AASA, admin, daily cleanup (TypeScript, no framework)
+worker/   Cloudflare Worker: JSON API, web viewer, media, AASA, admin, hourly cleanup (TypeScript, no framework)
 ios/      SwiftUI app + App Clip + iMessage extension (XcodeGen project)
 ```
 
@@ -69,18 +69,22 @@ In `ios/project.yml`, change the four values at the top (`DEVELOPMENT_TEAM`, `PO
 
 Phase 1 (MVP), Phase 2 (native receiving) and most of Phase 3 from the design doc:
 
-- **Write:** system photo picker (no permission), up to 10 photos, drag to reorder, note on the back in handwriting,
-  8 original stamps (seasonal default), postmark city pre-filled from photo GPS (city only, editable).
+- **Write:** one vertical page: the card on top, every photo in a grid below (drag to reorder), note on the back in
+  handwriting, 8 original stamps (seasonal default), postmark city pre-filled from photo GPS (city only, editable),
+  and how long it lasts (a day, a week, a month, a year). System photo picker, no permission.
   Photos are resized to 2048 px and re-encoded on the phone, which strips all EXIF/GPS.
-- **Address:** system contact picker (no permission), per-person channel (Messages / WhatsApp / Hand-deliver),
-  last channel remembered per contact on the phone.
+- **Address:** an in-app address book (read on the phone, never uploaded) with search, starred favourites, and
+  "You often post to" learned from who you post to. Per-person channel (Messages / WhatsApp / Hand-deliver), last
+  channel remembered. If contacts access is denied it falls back to the system picker.
+- **The card** is a collage of prints on the front (app, web, GIF, link preview); tap a photo to swipe through them full screen.
 - **Post:** one upload, then the tap-through queue (Messages first), "Posted!" with postmark + mail-slot animation.
   Each message is the note + a personal link, plus the animated GIF (≤ 600 KB, frames dropped first if over).
   Friends known to have Postcard get the interactive iMessage bubble instead. Unfinished queues stay **on your desk**.
 - **Receive:** web viewer (OG preview image, flip, swipe, Smart App Banner, report form, `noindex`),
   App Clip viewer with "Get Postcard", universal links into the app, mailbox claim-by-link through the app group.
 - **Shoebox / mailbox**, recall (with honest copy), report, block, account deletion, privacy page, admin moderation
-  (dismiss / recall / suspend), 1-year expiry + stale-draft cleanup (daily cron), rate limiting on public routes.
+  (dismiss / recall / suspend), the sender's chosen lifetime + stale-draft cleanup (hourly cron), rate limiting on public routes.
+- **Throw away** an unposted card from the write screen, the address screen or your desk (long press).
 - Dark mode, Reduce Motion (cross-fades instead of flips), Dynamic Type in the UI (card text scales with the card itself), VoiceOver labels, plain-font toggle.
 
 ## Decisions I made (design doc §27)
@@ -88,7 +92,7 @@ Phase 1 (MVP), Phase 2 (native receiving) and most of Phase 3 from the design do
 | Question | Went with |
 |---|---|
 | Mailbox | Claim-by-link only, no phone numbers |
-| Expiry | 1 year on the server; saved mailbox copies live on the recipient's phone and outlive it |
+| Expiry | The sender picks a day, a week, a month or a year (default a year, remembers your last choice). Saved mailbox copies go when the card does |
 | Open receipts | Left out (anti-social spirit; link-preview bots would make them wrong anyway) |
 | Message text | Note + link |
 | GIF | Photo slideshow (up to 4) with crossfades, crossfades dropped when over budget |
@@ -101,6 +105,8 @@ Phase 1 (MVP), Phase 2 (native receiving) and most of Phase 3 from the design do
   presigned R2 URLs + public bucket. No R2 API keys to manage; streaming costs no Worker CPU. The API still returns
   `uploads[].url`, so switching to presigned URLs later doesn't touch the app.
 - **The display name is signed per card** (`postcards.sender_name`) instead of stored on `users`. Less personal data, no profile endpoint.
+- **Contacts:** the app asks for contacts access (the doc wanted none) so you can search, star and get suggestions;
+  they're only read on the phone.
 - **Phone storage is JSON files in the app group**, not SwiftData. Readable by the App Clip / extension, no migrations.
 - **One revocable 180-day session token** (stored hashed), no refresh tokens.
 - **Reports** use the public `/c/{token}/report` from both web and app; no separate `/v1/reports`.

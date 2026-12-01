@@ -73,7 +73,7 @@ struct WriteView: View {
                     .opacity(images.isEmpty ? 0.5 : 1)
             }
             .padding(.horizontal, 20).padding(.vertical, 10)
-            .background(Theme.paper.opacity(0.95))
+            .background(Theme.paper.opacity(0.97).ignoresSafeArea())
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
