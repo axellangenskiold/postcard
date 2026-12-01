@@ -41,6 +41,13 @@ enum Media {
         try? await CLGeocoder().reverseGeocodeLocation(location).first?.locality
     }
 
+    /// Where most of the photos were taken: group them by roughly 10 km, name the biggest group's city.
+    static func commonCity(_ locations: [CLLocation]) async -> String? {
+        let groups = Dictionary(grouping: locations) { "\(($0.coordinate.latitude * 10).rounded()),\(($0.coordinate.longitude * 10).rounded())" }
+        guard let biggest = groups.values.max(by: { $0.count < $1.count })?.first else { return nil }
+        return await city(biggest)
+    }
+
     // MARK: - The little card that plays in the chat (§15.2)
 
     /// ≤ 600 KB, 480 px wide, loops. Opens on the whole collage, then holds on each photo with a short crossfade between them.
@@ -146,5 +153,48 @@ private struct PreviewImage: View {
         .frame(width: 1200, height: 630)
         .background(Color(hex: 0xF4EEE3))
         .environment(\.colorScheme, .light)
+    }
+}
+
+/// One rough fix of where you are, for the postmark when the photos don't say. Asks the first time it's needed.
+@MainActor final class Here: NSObject, CLLocationManagerDelegate {
+    static let shared = Here()
+    private let manager = CLLocationManager()
+    private var waiting: CheckedContinuation<CLLocation?, Never>?
+
+    func location() async -> CLLocation? {
+        guard waiting == nil else { return nil }
+        return await withCheckedContinuation { c in
+            waiting = c
+            manager.desiredAccuracy = kCLLocationAccuracyKilometer
+            manager.delegate = self
+            check()
+        }
+    }
+
+    private func check() {
+        switch manager.authorizationStatus {
+        case .notDetermined: manager.requestWhenInUseAuthorization()
+        case .authorizedWhenInUse, .authorizedAlways: manager.requestLocation()
+        default: finish(nil) // said no: leave the place blank
+        }
+    }
+
+    private func finish(_ location: CLLocation?) {
+        waiting?.resume(returning: location)
+        waiting = nil
+    }
+
+    nonisolated func locationManagerDidChangeAuthorization(_ m: CLLocationManager) {
+        Task { @MainActor in if waiting != nil, manager.authorizationStatus != .notDetermined { check() } }
+    }
+
+    nonisolated func locationManager(_ m: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        let last = locations.last
+        Task { @MainActor in finish(last) }
+    }
+
+    nonisolated func locationManager(_ m: CLLocationManager, didFailWithError error: Error) {
+        Task { @MainActor in finish(nil) }
     }
 }

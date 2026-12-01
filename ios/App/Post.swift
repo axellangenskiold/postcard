@@ -32,7 +32,7 @@ import SwiftUI
         let days = card.content.days ?? 365
 
         var body: [String: Any] = [
-            "from": card.content.from, "note": card.content.note, "stamp": card.content.stamp,
+            "from": card.content.from, "note": card.content.note, "address": card.content.address ?? "", "stamp": card.content.stamp,
             "photoCount": photos.count, "days": days, "recipients": card.recipients.map { ["channel": $0.channel.rawValue] },
         ]
         if let city = card.content.city { body["postmarkCity"] = city }
@@ -79,9 +79,20 @@ import SwiftUI
         }
         guard sent else { return } // cancelled: stays unposted, the queue goes on (§9.3)
         Memory.remember(r.channel, for: r.contactId)
+        if let id = r.contactId { Memory.favourites.insert(id) } // people you post to become favourites
         withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { card.recipients[i].posted = true }
         if next == nil { card.box = .shoebox }
         store.save(card)
+    }
+
+    /// Fix the writing after uploading. It changes for everyone who opens the card, also those already posted to.
+    func edit(note: String, address: String) async {
+        card.content.note = note
+        card.content.address = address
+        store.save(card)
+        guard let id = card.serverId else { return }
+        do { let _: API.OK = try await API.call("PATCH", "v1/postcards/\(id)", json: ["note": note, "address": address]) }
+        catch { self.error = error.localizedDescription }
     }
 }
 
@@ -89,6 +100,9 @@ struct PostingView: View {
     @State var poster: Poster
     let onDone: () -> Void
     @State private var finished = false
+    @State private var flipped = true
+    @State private var photos: [UIImage] = []
+    @State private var editing = false
 
     var body: some View {
         ZStack {
@@ -101,10 +115,17 @@ struct PostingView: View {
                 queue(next)
             }
         }
-        .navigationBarBackButtonHidden() // recipients are fixed once uploaded; "Finish later" leaves it on your desk
+        // Until someone has it you can go back and change anything (it uploads again); after that only the writing.
+        .navigationBarBackButtonHidden(poster.stamping || poster.postedCount > 0)
         .navigationTitle(finished ? "" : "Posting")
         .navigationBarTitleDisplayMode(.inline)
-        .task { await poster.upload() }
+        .task {
+            photos = Store.shared.photos(poster.card)
+            await poster.upload()
+        }
+        .sheet(isPresented: $editing) {
+            EditWriting(content: poster.card.content) { note, address in Task { await poster.edit(note: note, address: address) } }
+        }
         .onChange(of: poster.next) { _, next in if next == nil, poster.card.serverId != nil { finished = true } }
     }
 
@@ -134,18 +155,26 @@ struct PostingView: View {
             ZStack {
                 ForEach(Array(poster.card.recipients.filter { !$0.posted }.prefix(3).reversed().enumerated()), id: \.element.id) { depth, r in
                     let d = Double(min(2, poster.total - poster.postedCount - 1) - depth)
-                    GeometryReader { g in
-                        CardBack(content: poster.card.content, width: g.size.width, to: r.id == next.id ? next.name : nil, postmarked: false)
-                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                            .shadow(color: .black.opacity(0.18), radius: 10, y: 6)
+                    Group {
+                        if r.id == next.id {
+                            CardView(content: poster.card.content, photos: photos, flipped: $flipped) // tap to turn it over
+                        } else {
+                            GeometryReader { g in
+                                CardBack(content: poster.card.content, width: g.size.width, postmarked: false)
+                                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                    .shadow(color: .black.opacity(0.18), radius: 10, y: 6)
+                            }
+                            .aspectRatio(1.5, contentMode: .fit)
+                        }
                     }
-                    .aspectRatio(1.5, contentMode: .fit)
                     .rotationEffect(.degrees(d * -2.5))
                     .offset(y: d * -10)
                     .transition(.asymmetric(insertion: .identity, removal: .move(edge: .top).combined(with: .opacity)))
                 }
             }
             .padding(.horizontal, 8)
+            Button("Edit the writing", systemImage: "pencil") { editing = true }
+                .font(.subheadline.weight(.medium)).foregroundStyle(Theme.ink)
             Spacer()
             Button { Task { await poster.post(next) } } label: {
                 Label("Post to \(next.name)", systemImage: "arrow.right").labelStyle(TrailingIcon())
@@ -156,6 +185,42 @@ struct PostingView: View {
             Button("Finish later", action: onDone).font(.subheadline).foregroundStyle(Theme.muted)
         }
         .padding(24)
+    }
+}
+
+/// The back of the card, to fix the note or the address lines after it's uploaded.
+struct EditWriting: View {
+    let content: CardContent
+    let onSave: (String, String) -> Void
+    @State private var note: String
+    @State private var address: String
+    @Environment(\.dismiss) private var dismiss
+
+    init(content: CardContent, onSave: @escaping (String, String) -> Void) {
+        self.content = content
+        self.onSave = onSave
+        _note = State(initialValue: content.note)
+        _address = State(initialValue: content.address ?? "")
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 18) {
+                CardView(content: content, photos: [], flipped: .constant(true), note: $note, address: $address, tapToFlip: false)
+                Text("Changes show for everyone who opens the card, also those you’ve already posted it to. Messages already sent keep the old text.")
+                    .font(.footnote).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+                Spacer()
+            }
+            .padding(20)
+            .background(Theme.paper.ignoresSafeArea())
+            .navigationTitle("Edit the writing")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { onSave(note, address); dismiss() } }
+            }
+        }
+        .tint(Theme.ink)
     }
 }
 

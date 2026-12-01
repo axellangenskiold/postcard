@@ -40,6 +40,8 @@
 	</dict>
 	<key>NSContactsUsageDescription</key>
 	<string>To find the people you post to. Your contacts never leave your phone.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>To put your city on the postmark when your photos don’t say where they were taken.</string>
 	<key>PostcardAPI</key>
 	<string>$(API_BASE)</string>
 	<key>PostcardAppGroup</key>

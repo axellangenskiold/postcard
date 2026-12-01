@@ -9,6 +9,12 @@ struct PostcardApp: App {
 
     struct Opened: Identifiable { let id: String }
 
+    init() {
+        #if DEBUG
+        Phone.check()
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
             Group {
@@ -27,6 +33,7 @@ struct PostcardApp: App {
             .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                 opened = activity.webpageURL.flatMap(Remote.token).map(Opened.init)
             }
+            .task { await StampShop.shared.start() }
             .task(id: account.signedIn) {
                 guard account.signedIn else { return }
                 waiting = await Mailbox.sync()
@@ -90,7 +97,7 @@ enum Mailbox {
 }
 
 enum Route: Hashable {
-    case write, address(UUID), posting(UUID), shoebox, mailbox, card(UUID), settings
+    case write, edit(UUID), address(UUID), posting(UUID), shoebox, mailbox, card(UUID), settings
 }
 
 struct HomeView: View {
@@ -155,7 +162,8 @@ struct HomeView: View {
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .write: WriteView { id in path.append(.address(id)) }
-                case .address(let id): AddressView(id: id) { path.append(.posting(id)) }
+                case .edit(let id): WriteView(id: id) { _ in path.removeLast() }
+                case .address(let id): AddressView(id: id) { path.append(.edit(id)) } onPost: { path.append(.posting(id)) }
                 case .posting(let id): if let card = store.card(id) { PostingView(poster: Poster(card: card)) { path = [] } }
                 case .shoebox: BoxView(box: .shoebox)
                 case .mailbox: BoxView(box: .mailbox)

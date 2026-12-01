@@ -1,0 +1,109 @@
+{
+  "identifier": "6B1D0C6E",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0.29",
+      "familyShareable": true,
+      "internalID": "100000000",
+      "localizations": [
+        {
+          "description": "The lighthouse stamp, for your postcards.",
+          "displayName": "Lighthouse stamp",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "stamp.lighthouse",
+      "referenceName": "Lighthouse stamp",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.29",
+      "familyShareable": true,
+      "internalID": "100000001",
+      "localizations": [
+        {
+          "description": "The hot-air balloon stamp, for your postcards.",
+          "displayName": "Hot-air balloon stamp",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "stamp.balloon",
+      "referenceName": "Hot-air balloon stamp",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.29",
+      "familyShareable": true,
+      "internalID": "100000002",
+      "localizations": [
+        {
+          "description": "The sailboat stamp, for your postcards.",
+          "displayName": "Sailboat stamp",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "stamp.sailboat",
+      "referenceName": "Sailboat stamp",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.29",
+      "familyShareable": true,
+      "internalID": "100000003",
+      "localizations": [
+        {
+          "description": "The moonlight stamp, for your postcards.",
+          "displayName": "Moonlight stamp",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "stamp.moon",
+      "referenceName": "Moonlight stamp",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.29",
+      "familyShareable": true,
+      "internalID": "100000004",
+      "localizations": [
+        {
+          "description": "The desert stamp, for your postcards.",
+          "displayName": "Desert stamp",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "stamp.cactus",
+      "referenceName": "Desert stamp",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.29",
+      "familyShareable": true,
+      "internalID": "100000005",
+      "localizations": [
+        {
+          "description": "The palm beach stamp, for your postcards.",
+          "displayName": "Palm beach stamp",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "stamp.palm",
+      "referenceName": "Palm beach stamp",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "1",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

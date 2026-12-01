@@ -112,9 +112,10 @@ struct ViewerView: View {
     }
 }
 
-/// Turns the card over, plus the hint that photos open full screen.
+/// Turns the card over, with a hint underneath (by default: photos open full screen).
 struct TurnOver: View {
     @Binding var flipped: Bool
+    var hint: String? = nil
 
     var body: some View {
         VStack(spacing: 8) {
@@ -125,7 +126,9 @@ struct TurnOver: View {
                     .background(Theme.surface, in: Capsule())
             }
             .foregroundStyle(Theme.ink)
-            if !flipped { Text("Tap a photo to look closer").font(.footnote).foregroundStyle(Theme.muted) }
+            if let text = hint ?? (flipped ? nil : "Tap a photo to look closer") {
+                Text(text).font(.footnote).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+            }
         }
     }
 }

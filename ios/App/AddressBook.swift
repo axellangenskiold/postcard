@@ -2,8 +2,8 @@ import Contacts
 import ContactsUI
 import SwiftUI
 
-/// Your address book, read on this phone only (nothing is uploaded). Search it, star favourites,
-/// and the people you post to most show up under Favourites by themselves.
+/// Your address book, read on this phone only (nothing is uploaded). Search it, or jump by letter like Contacts.
+/// Favourites: people you star, plus everyone you post a card to, the ones you post to most first.
 struct AddressBookView: View {
     let initial: Set<String>                                    // contacts already on the card
     let onDone: (_ added: [CNContact], _ removed: Set<String>) -> Void
@@ -32,18 +32,20 @@ struct AddressBookView: View {
                     moreAccess
                 } else if favouritesOnly {
                     let starred = contacts.filter { favourites.contains($0.identifier) }.sorted(by: often)
-                    let learned = contacts.filter { !favourites.contains($0.identifier) && Memory.score($0.identifier) >= 1.5 }.sorted(by: often).prefix(8)
-                    if !starred.isEmpty { Section("Favourites") { rows(starred) } }
-                    if !learned.isEmpty { Section("You often post to") { rows(Array(learned)) } }
-                    if starred.isEmpty && learned.isEmpty {
-                        Text("Tap the star next to someone to keep them here. People you post to often show up here by themselves.")
+                    if starred.isEmpty {
+                        Text("Tap the star next to someone to keep them here. Everyone you post a card to is added by itself.")
                             .font(.footnote).foregroundStyle(Theme.muted).listRowBackground(Color.clear)
+                    } else {
+                        Section { rows(starred) }
                     }
                 } else {
-                    Section { rows(contacts) }
+                    ForEach(letters, id: \.0) { letter, people in
+                        Section(letter) { rows(people) }.indexLabel(letter)
+                    }
                     moreAccess
                 }
             }
+            .showIndex()
             .scrollContentBackground(.hidden)
             .background(Theme.paper.ignoresSafeArea())
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search your address book")
@@ -145,12 +147,22 @@ struct AddressBookView: View {
         guard status != .denied, status != .restricted, status != .notDetermined else { return }
         contacts = await Task.detached {
             let request = CNContactFetchRequest(keysToFetch: [CNContactFormatter.descriptorForRequiredKeys(for: .fullName), CNContactPhoneNumbersKey as CNKeyDescriptor])
-            request.sortOrder = .userDefault
             var all: [CNContact] = []
             try? CNContactStore().enumerateContacts(with: request) { c, _ in if !c.givenName.isEmpty || !c.familyName.isEmpty || !c.phoneNumbers.isEmpty { all.append(c) } }
-            return all
+            return all.map { (CNContactFormatter.string(from: $0, style: .fullName) ?? $0.phoneNumbers.first?.value.stringValue ?? "", $0) }
+                .sorted { $0.0.localizedStandardCompare($1.0) == .orderedAscending }
+                .map(\.1)
         }.value
-        if favouritesOnly && !contacts.contains(where: { favourites.contains($0.identifier) || Memory.score($0.identifier) >= 1.5 }) { favouritesOnly = false }
+        if favouritesOnly && !contacts.contains(where: { favourites.contains($0.identifier) }) { favouritesOnly = false }
+    }
+
+    /// Everyone, A to Z in sections by first letter ("#" for the rest, last), like Contacts.
+    private var letters: [(String, [CNContact])] {
+        let groups = Dictionary(grouping: contacts) { c -> String in
+            let first = name(c).prefix(1).uppercased()
+            return first.first?.isLetter == true ? first : "#"
+        }
+        return groups.sorted { a, b in a.key == "#" ? false : b.key == "#" ? true : a.key.localizedStandardCompare(b.key) == .orderedAscending }
     }
 
     private func often(_ a: CNContact, _ b: CNContact) -> Bool { Memory.score(a.identifier) > Memory.score(b.identifier) }
@@ -168,5 +180,16 @@ extension Recipient {
         let phone = Recipient.mobile(c)
         let name = c.givenName.isEmpty ? (CNContactFormatter.string(from: c, style: .fullName) ?? "A friend") : c.givenName
         self.init(contactId: c.identifier, name: name, phone: phone, channel: Memory.channel(for: c.identifier) ?? (phone == nil ? .link : .messages))
+    }
+}
+
+// The A–Z index down the side is iOS 26's own; older iOS gets the letter sections without it.
+private extension View {
+    @ViewBuilder func indexLabel(_ letter: String) -> some View {
+        if #available(iOS 26, *) { sectionIndexLabel(letter) } else { self }
+    }
+
+    @ViewBuilder func showIndex() -> some View {
+        if #available(iOS 26, *) { listSectionIndexVisibility(.visible) } else { self }
     }
 }

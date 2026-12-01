@@ -34,6 +34,7 @@ targets:
       - target: PostcardMessages
     scheme:
       testTargets: [PostcardUITests]
+      storeKitConfiguration: Postcard.storekit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID)
@@ -48,6 +49,7 @@ targets:
         PostcardAPI: $(API_BASE)
         PostcardAppGroup: $(APP_GROUP)
         NSContactsUsageDescription: To find the people you post to. Your contacts never leave your phone.
+        NSLocationWhenInUseUsageDescription: To put your city on the postmark when your photos don’t say where they were taken.
         ITSAppUsesNonExemptEncryption: false
         NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
         CFBundleURLTypes:

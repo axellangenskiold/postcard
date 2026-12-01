@@ -100,6 +100,15 @@ struct LocalCard: Codable, Identifiable, Hashable {
         if let id = card.serverId { Task { let _: API.OK? = try? await API.call("DELETE", "v1/postcards/\(id)") } }
     }
 
+    /// Changed before anyone got it: drop the uploaded copy, so "Post it" uploads the new one.
+    func unpost(_ card: inout LocalCard) {
+        guard let id = card.serverId, !card.recipients.contains(where: \.posted) else { return }
+        card.serverId = nil
+        card.expires = nil
+        for i in card.recipients.indices { card.recipients[i].link = nil }
+        Task { let _: API.OK? = try? await API.call("DELETE", "v1/postcards/\(id)") }
+    }
+
     func deleteAll() {
         cards.forEach(delete)
     }
@@ -128,7 +137,7 @@ enum Memory {
         return p[0] / (1 + (Date.now.timeIntervalSince1970 - p[1]) / 86_400 / 30)
     }
 
-    /// People you starred in the address book.
+    /// People you starred in the address book, and everyone you've posted a card to.
     static var favourites: Set<String> {
         get { Set(UserDefaults.standard.stringArray(forKey: "favourites") ?? []) }
         set { UserDefaults.standard.set(Array(newValue), forKey: "favourites") }

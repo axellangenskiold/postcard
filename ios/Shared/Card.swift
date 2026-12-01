@@ -7,10 +7,15 @@ struct CardContent: Codable, Hashable {
     var city: String?
     var date: Date
     var days: Int? = nil  // how long it lasts once posted; nil = a year
+    var address: String? = nil  // up to three lines on the right of the back
+
+    static let defaultAddress = "To a dear friend\nWherever you are\nPlanet Earth"
 }
 
 enum Stamps {
-    static let all = ["airmail", "sun", "mountain", "city", "flower", "snow", "leaf", "heart"]
+    static let free = ["airmail", "sun", "mountain", "city", "flower", "snow", "leaf", "heart"]
+    static let paid = ["lighthouse", "balloon", "sailboat", "moon", "cactus", "palm"] // StampShop; prices in App Store Connect
+    static let all = free + paid
     // ponytail: northern-hemisphere seasons; use the postmark's location if someone in Sydney complains.
     static func seasonal(_ date: Date = .now) -> String {
         switch Calendar.current.component(.month, from: date) {
@@ -29,6 +34,7 @@ struct CardView: View {
     let photos: [UIImage]
     @Binding var flipped: Bool
     var note: Binding<String>? = nil  // set while writing on the back
+    var address: Binding<String>? = nil
     var tapToFlip = true
     var zoomable = true               // false in the Messages transcript, which can't present full screen
     @State private var viewing: Int?
@@ -40,14 +46,14 @@ struct CardView: View {
             ZStack {
                 CardFront(photos: photos, width: w, onTap: zoomable && !flipped && !photos.isEmpty ? { viewing = $0 } : nil)
                     .modifier(FlipSide(angle: flipped ? 180 : 0, flat: reduceMotion, width: w))
-                CardBack(content: content, note: note, width: w)
+                CardBack(content: content, note: note, address: address, width: w)
                     .modifier(FlipSide(angle: flipped ? 0 : -180, flat: reduceMotion, width: w))
             }
         }
         .aspectRatio(1.5, contentMode: .fit)
         .animation(reduceMotion ? .easeInOut(duration: 0.35) : .spring(response: 0.7, dampingFraction: 0.72), value: flipped)
         .contentShape(Rectangle())
-        .onTapGesture { if tapToFlip { flipped.toggle() } }
+        .onTapGesture { if tapToFlip, note == nil || !flipped { flipped.toggle() } } // while writing, taps on the back go to the pen
         .sensoryFeedback(.impact(weight: .light), trigger: flipped)
         .accessibilityElement(children: note == nil && flipped ? .ignore : .contain)
         .accessibilityLabel(flipped
@@ -59,10 +65,11 @@ struct CardView: View {
     }
 }
 
-/// The photos full screen: swipe through them, close to go back to the card.
+/// The photos full screen: swipe through them; close or drag down to go back to the card.
 struct PhotoPager: View {
     let photos: [UIImage]
     @State var page: Int
+    @State private var drag: CGFloat = 0
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -74,7 +81,12 @@ struct PhotoPager: View {
             }
         }
         .tabViewStyle(.page(indexDisplayMode: photos.count > 1 ? .always : .never))
-        .background(Color.black.ignoresSafeArea())
+        .offset(y: drag)
+        .simultaneousGesture(DragGesture(minimumDistance: 20)
+            .onChanged { if abs($0.translation.height) > abs($0.translation.width) { drag = max(0, $0.translation.height) } }
+            .onEnded { if $0.translation.height > 120 { dismiss() } else { withAnimation(.spring) { drag = 0 } } })
+        .background(Color.black.opacity(1 - min(drag / 600, 0.5)).ignoresSafeArea())
+        .presentationBackground(.clear)
         .overlay(alignment: .topTrailing) {
             Button { dismiss() } label: {
                 Image(systemName: "xmark").font(.headline).padding(12).background(.ultraThinMaterial, in: Circle())
@@ -150,9 +162,22 @@ struct CardFront: View {
 struct CardBack: View {
     let content: CardContent
     var note: Binding<String>? = nil
+    var address: Binding<String>? = nil
     let width: CGFloat
-    var to: String? = nil        // written on the first address line while posting
     var postmarked = true
+
+    private static func lines(_ s: String) -> [String] {
+        let l = s.components(separatedBy: "\n")
+        return (0..<3).map { $0 < l.count ? l[$0] : "" }
+    }
+
+    private func line(_ i: Int, _ b: Binding<String>) -> Binding<String> {
+        Binding(get: { Self.lines(b.wrappedValue)[i] }, set: {
+            var l = Self.lines(b.wrappedValue)
+            l[i] = String($0.prefix(40))
+            b.wrappedValue = l.joined(separator: "\n")
+        })
+    }
 
     var body: some View {
         let w = width
@@ -177,11 +202,10 @@ struct CardBack: View {
                                 }
                             }
                     } else {
-                        Text(content.note)
-                            .font(Theme.hand(content.note.count > 160 ? w * 0.035 : w * 0.046))
+                        Theme.hand(content.note, content.note.count > 160 ? w * 0.035 : w * 0.046)
                             .minimumScaleFactor(0.5)
                     }
-                    Text("— \(content.from)").font(Theme.hand(w * 0.046))
+                    Theme.hand("— \(content.from)", w * 0.046)
                 }
                 .foregroundStyle(Theme.cardInk)
                 .lineSpacing(-w * 0.004)
@@ -192,17 +216,28 @@ struct CardBack: View {
                 Rectangle().fill(Theme.line).frame(width: 1).padding(.top, w * 0.01)
 
                 ZStack(alignment: .topTrailing) {
-                    VStack(spacing: w * 0.06) {
+                    VStack(spacing: w * 0.07) {
                         Spacer()
                         ForEach(0..<3, id: \.self) { i in
                             Rectangle().fill(Theme.line).frame(height: 1).overlay(alignment: .bottomLeading) {
-                                if i == 0, let to { Text(to).font(Theme.hand(w * 0.05)).foregroundStyle(Theme.cardInk).lineLimit(1).padding(.bottom, 2) }
+                                if let address {
+                                    TextField("", text: line(i, address), prompt: Text("Line \(i + 1)").foregroundStyle(Theme.cardInk.opacity(0.3)))
+                                        .font(Theme.hand(w * 0.042))
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .padding(.bottom, 1)
+                                        .accessibilityLabel("Address line \(i + 1)")
+                                } else {
+                                    Theme.hand(Self.lines(content.address ?? "")[i], w * 0.042).lineLimit(1).padding(.bottom, 1)
+                                }
                             }
                         }
                     }
+                    .foregroundStyle(Theme.cardInk)
                     .padding(.leading, w * 0.04)
                     .padding(.bottom, w * 0.03)
                     StampView(id: content.stamp, width: w * 0.13)
+                        .id(content.stamp) // a new stamp lands with a thunk
+                        .transition(.asymmetric(insertion: .scale(scale: 2.6).combined(with: .opacity), removal: .opacity))
                     if postmarked {
                         PostmarkView(city: content.city, date: content.date, width: w * 0.26)
                             .offset(x: -w * 0.05, y: w * 0.09)

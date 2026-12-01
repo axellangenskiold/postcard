@@ -18,6 +18,22 @@ enum Theme {
         UserDefaults.standard.bool(forKey: "plainNotes") ? .system(size: size * 0.78) : .custom("Caveat-Medium", fixedSize: size)
     }
 
+    /// Handwriting as Text. Caveat's strokes (the l, the k…) reach past their letter's box and SwiftUI clips
+    /// text to that box, so the last letter gets a little room after it.
+    static func hand(_ string: String, _ size: CGFloat) -> Text {
+        var s = AttributedString(string)
+        if !s.characters.isEmpty { s[s.index(beforeCharacter: s.endIndex)...].kern = size * 0.2 }
+        return Text(s).font(hand(size))
+    }
+
+    /// Small section titles in the card's own letterpress style ("POST CARD").
+    static func label(_ text: String) -> some View {
+        Text(text.uppercased())
+            .font(.system(size: 12, weight: .semibold, design: .serif))
+            .tracking(2.4)
+            .foregroundStyle(muted)
+    }
+
     static func serif(_ style: Font.TextStyle, weight: Font.Weight = .semibold) -> Font {
         .system(style, design: .serif, weight: weight)
     }
