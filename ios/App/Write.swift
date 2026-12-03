@@ -91,11 +91,8 @@ struct WriteView: View {
                 dismiss()
             }
         }
-        .alert("Don’t you want to write something?", isPresented: $askNote) {
-            Button("Write something", role: .cancel) {}
-            Button("Post it without a note") { address(skipNote: true) }
-        } message: {
-            Text("The back of the card is still blank. Tap it to write.")
+        .sheet(isPresented: $askNote) {
+            AskNote { askNote = false } skip: { askNote = false; address(skipNote: true) }
         }
         .alert(shopMessage ?? "", isPresented: Binding(get: { shopMessage != nil }, set: { if !$0 { shopMessage = nil } })) {}
         .fullScreenCover(isPresented: Binding(get: { viewing != nil }, set: { if !$0 { viewing = nil } })) {
@@ -391,5 +388,30 @@ struct AddressView: View {
             card = new
             store.save(new)
         }
+    }
+}
+
+/// "Don't you want to write something?" in the card's own look instead of a system alert. A sheet, so it drags down to close.
+private struct AskNote: View {
+    let write: () -> Void
+    let skip: () -> Void
+    @State private var height: CGFloat = 300
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Theme.label("The back is blank")
+            Text("Don’t you want to write something?")
+                .font(Theme.serif(.title2)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
+            Text("A few words make it a postcard. The card is turned over, tap it to write.")
+                .font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+            Button("Write something", action: write).buttonStyle(AirmailButtonStyle()).padding(.top, 6)
+            Button("Post it without a note", action: skip).font(.subheadline.weight(.medium)).foregroundStyle(Theme.ink)
+        }
+        .padding(.horizontal, 24).padding(.top, 30).padding(.bottom, 12)
+        .fixedSize(horizontal: false, vertical: true)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        .presentationDetents([.height(height)])
+        .presentationBackground(Theme.paper)
+        .presentationCornerRadius(28)
     }
 }
