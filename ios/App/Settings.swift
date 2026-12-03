@@ -16,8 +16,7 @@ struct SignInView: View {
     var body: some View {
         VStack(spacing: 22) {
             Spacer()
-            StampView(id: "airmail", width: 84)
-            Text("Offpost").font(Theme.serif(.largeTitle))
+            Theme.logo(height: 92)
             Text("No feed, no likes, no followers.\nJust send a postcard.")
                 .multilineTextAlignment(.center).foregroundStyle(Theme.muted)
             Spacer()

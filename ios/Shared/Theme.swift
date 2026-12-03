@@ -26,6 +26,12 @@ enum Theme {
         return Text(s).font(hand(size))
     }
 
+    /// The logo: "offpost" on an address line with a stamp stuck on, light and dark (brand/logo.svg → brand/render.sh).
+    static func logo(height: CGFloat) -> some View {
+        Image("Logo").resizable().scaledToFit().frame(height: height)
+            .accessibilityLabel("Offpost").accessibilityAddTraits(.isHeader)
+    }
+
     /// Small section titles in the card's own letterpress style ("POST CARD").
     static func label(_ text: String) -> some View {
         Text(text.uppercased())

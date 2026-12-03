@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!-- Offpost app icon: the back of a postcard on navy, handwriting left, address lines right, a red stamp postmarked in the corner. -->
+<defs>
+<mask id="perf" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+<rect width="1024" height="1024" fill="#fff"/>
+<rect x="690" y="300" width="140" height="168" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 28"/>
+</mask>
+<filter id="card-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.35"/></filter>
+<filter id="stamp-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#23324F" flood-opacity="0.25"/></filter>
+</defs>
+<rect width="1024" height="1024" fill="#23324F"/>
+<g transform="rotate(-8 512 512)">
+<rect x="152" y="262" width="720" height="500" rx="14" fill="#FBF8F2" filter="url(#card-shadow)"/>
+<path d="M548 312 L548 712" stroke="#23324F" stroke-opacity="0.3" stroke-width="6"/>
+<g fill="none" stroke="#23324F" stroke-opacity="0.75" stroke-width="9" stroke-linecap="round">
+<path d="M210 390 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+<path d="M210 450 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+<path d="M210 510 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+<path d="M210 570 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+</g>
+<g filter="url(#stamp-shadow)"><rect x="690" y="300" width="140" height="168" fill="#FFFFFF" mask="url(#perf)"/></g>
+<rect x="703" y="313" width="114" height="142" fill="#C0392B"/>
+<circle cx="760" cy="372" r="22" fill="#FBF8F2"/>
+<path d="M716 420 q22 -14 44 0 t44 0" fill="none" stroke="#FBF8F2" stroke-width="7" stroke-linecap="round"/>
+<g fill="none" stroke="#23324F" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round">
+<path d="M640 344 q18 -13 36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+<path d="M640 376 q18 -13 36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+<path d="M640 408 q18 -13 36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+</g>
+<path d="M592 560 L830 560 M592 620 L830 620 M592 680 L780 680" stroke="#23324F" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round"/>
+</g>
+</svg>

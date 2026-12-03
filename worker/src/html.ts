@@ -81,7 +81,7 @@ ${n > 1 ? `<button class="nav prev" type="button" aria-label="Previous photo">â€
 }
 
 export const messagePage = (title: string, text: string) => `${head(title)}<body><main class="desk message">
-<svg class="envelope" viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5l28 21L60 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+<a class="logo small" href="/"><picture><source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="/logo.png" alt="Offpost" width="315" height="113"></picture></a>
 <h1>${esc(title)}</h1>${text ? `<p>${esc(text)}</p>` : ''}<a class="link" href="/">What is Offpost?</a></main></body></html>`;
 
 type ReportRow = { id: string; reason: string; created_at: number; token: string; sender_name: string | null; note: string | null; status: string | null };

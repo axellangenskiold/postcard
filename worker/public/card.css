@@ -106,7 +106,8 @@ body:has(.viewer[open]) { overflow: hidden; }
 
 .message h1 { margin: 8px 0 0; font-size: 26px; max-width: 22ch; }
 .message p { margin: 0; color: var(--muted); max-width: 34ch; }
-.envelope { width: 64px; color: var(--red); }
+.logo img { display: block; width: min(315px, 72vw); height: auto; }
+.logo.small img { width: 150px; }
 .link { color: var(--muted); font-size: 14px; }
 
 /* ---- Landing + privacy ---- */

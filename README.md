@@ -60,6 +60,9 @@ Never set `DEV_AUTH` in production.
 Ships on team `5QWX246F7X` as `app.offpost` (+ `.Clip`, `.Messages`, group `group.app.offpost`) on `offpost.app`.
 Legal pages: `worker/public/terms.html` and `privacy.html` (operator, DSA contact point, GDPR basics).
 
+**Brand:** `brand/icon.svg` (app icon), `brand/logo.svg` / `logo-dark.svg` (the logo, set in Fraunces). Edit those, then run
+`brand/render.sh` (Chrome + ImageMagick) to regenerate the app icon, iMessage icons, in-app logo, web logo and favicon.
+
 - **Upload to TestFlight:** `ios/release.sh` (archive + upload; build number = commit count). The app must exist in App Store Connect.
 - **Stamps for sale:** non-consumable in-app purchases `stamp.lighthouse`, `stamp.balloon`, `stamp.sailboat`, `stamp.moon`,
   `stamp.cactus`, `stamp.palm`, lowest price. `ios/Postcard.storekit` mirrors them for testing from Xcode.
