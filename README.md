@@ -1,8 +1,8 @@
-# wywh
+# Offpost
 
-*Wish you were here.* The anti-social social media app. No feed, no likes, no followers. Just send a postcard.
+The anti-social social media app. No feed, no likes, no followers. Just send a postcard.
 
-The code still says Postcard (targets, types, folders); only what people see says wywh.
+The code still says Postcard (targets, types, folders); only what people see says Offpost.
 
 ```
 worker/   Cloudflare Worker: JSON API, web viewer, media, AASA, admin, hourly cleanup (TypeScript, no framework)
@@ -51,13 +51,13 @@ npx wrangler secret put ADMIN_PASSWORD
 npm run deploy                                               # applies migrations, then deploys
 ```
 
-Then attach `wywh.app` to the Worker (Workers → Settings → Domains), and set up `hello@wywh.app` (Cloudflare Email
+Then attach `offpost.app` to the Worker (Workers → Settings → Domains), and set up `hello@offpost.app` (Cloudflare Email
 Routing, free). After App Store approval set `APP_STORE_ID` in `wrangler.jsonc`. Optionally put `/admin` behind Cloudflare Access too.
 Never set `DEV_AUTH` in production.
 
 ## Apple setup
 
-Ships on team `5QWX246F7X` as `app.wywh` (+ `.Clip`, `.Messages`, group `group.app.wywh`) on `wywh.app`.
+Ships on team `5QWX246F7X` as `app.offpost` (+ `.Clip`, `.Messages`, group `group.app.offpost`) on `offpost.app`.
 Legal pages: `worker/public/terms.html` and `privacy.html` (operator, DSA contact point, GDPR basics).
 
 - **Upload to TestFlight:** `ios/release.sh` (archive + upload; build number = commit count). The app must exist in App Store Connect.

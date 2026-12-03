@@ -109,7 +109,7 @@ struct HomeView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
-                    Text("wywh").font(Theme.serif(.largeTitle)).foregroundStyle(Theme.ink).padding(.top, 8)
+                    Text("Offpost").font(Theme.serif(.largeTitle)).foregroundStyle(Theme.ink).padding(.top, 8)
 
                     if waiting > 0 {
                         Button { waiting = 0; path.append(.mailbox) } label: {

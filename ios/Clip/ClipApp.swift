@@ -14,9 +14,9 @@ struct PostcardClip: App {
                     ViewerView(token: token)
                 } else {
                     Theme.paper.ignoresSafeArea()
-                    EmptyNote(title: "wywh", text: "Open a postcard link to see it here.").frame(maxHeight: .infinity)
+                    EmptyNote(title: "Offpost", text: "Open a postcard link to see it here.").frame(maxHeight: .infinity)
                 }
-                Button("Get wywh") { showStore = true }
+                Button("Get Offpost") { showStore = true }
                     .buttonStyle(AirmailButtonStyle())
                     .padding(.horizontal, 40).padding(.bottom, 8)
             }

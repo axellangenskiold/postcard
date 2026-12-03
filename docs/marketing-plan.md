@@ -1,6 +1,6 @@
-# [APP]: TikTok and Reels marketing plan
+# Offpost: TikTok and Reels marketing plan
 
-> **The brand name is a placeholder.** Replace every `[APP]` once the name is chosen (handles are written `@[APP]`, the domain `[APP].app`). The slogan stays: **Just send a postcard.**
+> **The name is Offpost** (chosen 3 December 2026): off the feed, and posting a card. Domain `offpost.app`, handles `@offpost`. The slogan: **Just send a postcard.**
 > Research is current as of 3 December 2026. Prices and platform rules change often, so re-check anything marked *(verify)* before you spend money on it.
 
 ---
@@ -13,7 +13,7 @@
 - **Content:** 6 pillars and 15 ready-to-shoot scripts (5 of them work before launch). AI builds the world around the card, always labelled. The card itself is always real app footage.
 - **Pipeline:** Google Flow (Veo 3.1 / Gemini Omni) on Google AI Pro is the primary tool, Kling is the backup, and you edit in CapCut. Tools cost about €35 a month. One person needs about 8 hours a week.
 - **Money:** Start with organic posts and micro-creators. Use Spark Ads and Reel boosts only on proven winners, from launch week 2. Run a €400 test, then spend at most €1,000 a month.
-- **Measurement:** Use App Store Connect campaign links, with one campaign token per platform, creator and ad, behind short redirects on `[APP].app`. The north star is people who post their first card.
+- **Measurement:** Use App Store Connect campaign links, with one campaign token per platform, creator and ad, behind short redirects on `offpost.app`. The north star is people who post their first card.
 
 ---
 
@@ -21,7 +21,7 @@
 
 ### Who exactly
 
-| Segment | Age | The moment | What they do today | What [APP] gives them |
+| Segment | Age | The moment | What they do today | What Offpost gives them |
 |---|---|---|---|---|
 | Interrailer / backpacker | 19–25 | Summer trips, city breaks, Easter trips | Takes 1,400 photos, posts a story the wrong people watch, floods the group chat | One card per city, posted to the people who'd care |
 | Exchange student | 20–25 | Erasmus semester (arrivals Jan–Feb and Aug–Sep) | Family asks "how is it?" every day, and posts go to acquaintances | A weekly card to family and home friends |
@@ -49,7 +49,7 @@
 
 ### What it replaces
 
-| Today | The problem | With [APP] |
+| Today | The problem | With Offpost |
 |---|---|---|
 | Instagram story / close-friends story | An audience, view counts, a 24-hour treadmill | The exact four people, with no numbers |
 | Photo-dump carousel post | Performing, captions written for strangers, likes | A private dump with a note |
@@ -60,7 +60,7 @@
 
 ### Positioning statement
 
-> For young adults who are tired of performing on social media but still want their friends to see what they're up to, **[APP] is the anti-social social app** that turns a few photos and a short note into a postcard, posted straight to the people you choose. Unlike stories and feeds, there's no audience, no likes and nothing to keep up: just your people, in the chat they already use.
+> For young adults who are tired of performing on social media but still want their friends to see what they're up to, **Offpost is the anti-social social app** that turns a few photos and a short note into a postcard, posted straight to the people you choose. Unlike stories and feeds, there's no audience, no likes and nothing to keep up: just your people, in the chat they already use.
 
 **One line:** *Show your people, not your audience. Just send a postcard.*
 
@@ -95,9 +95,7 @@ Also never use **content, followers, engagement, viral** or **influencer** in on
 - Write it as a full sentence with a capital J and a full stop, on the end card of every video.
 - It's the only place "send" appears. Everywhere else, people *post*.
 - Use the pattern *[tiny relatable problem]. Just send a postcard.* For example: "Mum asked for photos again. Just send a postcard."
-- Lock-up: **[APP]. Just send a postcard.**
-
-**"Wish you were here":** this phrase was tied to the old name and is now just an ordinary postcard phrase. It may appear handwritten on a card in a shot, but never as a hook, handle, bio or pun. None of the scripts below depend on it.
+- Lock-up: **Offpost. Just send a postcard.**
 
 **Captions:** one line plus at most 3–5 hashtags (for example #postcard #studyabroad #interrail #logoff #digitalminimalism). End with a question that points at one person, such as "Who'd you post this one to?" Tagging a friend is on-brand: it's one person, not an audience.
 
@@ -113,19 +111,18 @@ Check these at the same moment you check the name itself:
 
 | Option | Note |
 |---|---|
-| `@[APP]` | Ideal |
-| `@[APP].app` | Matches the domain |
-| `@[APP]app` | Fallback |
-| `@[APP].post` / `@[APP]post` | Postal |
-| `@[APP]postcards` | Searchable |
-| `@get[APP]` | Common pattern |
-| `@justsendapostcard` | Doesn't depend on the name, so it survives another rename |
+| `@offpost` | Ideal |
+| `@offpost.app` | Matches the domain |
+| `@offpostapp` | Fallback |
+| `@offpostcards` | Searchable |
+| `@getoffpost` | Common pattern |
+| `@justsendapostcard` | The slogan as a handle |
 
 Never put "iphone", "apple" or "appstore" in a handle. Apple's guidelines don't allow its trademarks at the start of a URL, and the same caution applies to handles ([Apple marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/)).
 
-**Naming checklist (the name is still open):**
+**Naming checklist (do these before launch):**
 - The App Store name (max 30 characters) is free.
-- `[APP].app` is available.
+- `offpost.app` is available.
 - The TikTok and Instagram handles are free.
 - Searching the name on TikTok doesn't surface a famous song or creator.
 - Say it out loud: people will hear it in a video and then have to type it.
@@ -142,11 +139,11 @@ Never put "iphone", "apple" or "appstore" in a handle. Apple's guidelines don't 
 2. Launch: `No feed. No likes. No followers. Just send a postcard.`
 3. Alternative: `The anti-social social app. Free for iPhone. Just send a postcard.`
 
-**Display name:** `[APP] · postcards`. The word "postcards" helps people find the account in search.
+**Display name:** `Offpost · postcards`. The word "postcards" helps people find the account in search.
 
 ### Link in bio
 
-- TikTok links to `[APP].app/tt` and Instagram to `[APP].app/ig`.
+- TikTok links to `offpost.app/tt` and Instagram to `offpost.app/ig`.
 - Both are 302 redirects to the App Store (the pre-order page or the product page) with campaign tokens (§11).
 - Before pre-order is live, link to a one-page site showing a sample card that flips. It reuses the existing web viewer.
 - Whether a new TikTok Business account can add a website link varies by account *(verify)*.
@@ -186,8 +183,8 @@ Never put "iphone", "apple" or "appstore" in a handle. Apple's guidelines don't 
 - AI shots never contain text. All text is added in the edit.
 
 **Standard end cards (2–2.5 s)**
-- **EC-Pre:** cream background, navy serif `[APP]. Just send a postcard.` with `Coming soon for iPhone.` underneath. Add the official "Pre-order on the App Store" badge only while pre-order is live.
-- **EC-Live:** `[APP]. Just send a postcard.` and `Free. Available on the App Store.`, with the official black "Download on the App Store" badge, static, in the lower third. Add the small credit line: *iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.*
+- **EC-Pre:** cream background, navy serif `Offpost. Just send a postcard.` with `Coming soon for iPhone.` underneath. Add the official "Pre-order on the App Store" badge only while pre-order is live.
+- **EC-Live:** `Offpost. Just send a postcard.` and `Free. Available on the App Store.`, with the official black "Download on the App Store" badge, static, in the lower third. Add the small credit line: *iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.*
 - **Sound for both:** the app's own stamp thunk, our sonic logo.
 
 | # | Title | Pillar | Length | Production | Phase | AI prompts in §6.5 |
@@ -736,7 +733,7 @@ Paste the prompt, then append `STYLE-DESK` or `STYLE-PAPER` and the `NEGATIVE` b
 - **Our own account:** turn on TikTok's **Commercial Content Disclosure** for promotional posts from the in-house business account ([TikTok](https://ads.tiktok.com/resources/help/article/about-the-commercial-content-disclosure-setting-for-advertisers)).
 - **Creators:**
   - On TikTok, the content-disclosure toggle adds the **"Paid partnership"** label ([TikTok](https://ads.tiktok.com/help/article/about-the-content-disclosure-setting-for-creators)).
-  - On Instagram, they use the **Paid partnership** label tagging `@[APP]`. It's required for branded content and is also what makes partnership ads possible ([Instagram](https://help.instagram.com/1109894795810258)).
+  - On Instagram, they use the **Paid partnership** label tagging `@offpost`. It's required for branded content and is also what makes partnership ads possible ([Instagram](https://help.instagram.com/1109894795810258)).
 - **Sweden (marknadsföringslagen 9 §):**
   - Marketing must be clearly recognisable as marketing. Mark it **"Reklam"** or **"Annons"** at the *start*, said aloud and/or on screen in the first seconds, as well as with the platform label.
   - It applies when the creator gets **products as well as money**, and the company is responsible together with the creator ([Företagarna](https://www.foretagarna.se/driva-eget-foretag/marknadsforing/vad-galler-vid-annonsmarkning-av-samarbeten-pa-youtube-instagram-och-bloggar)). The 2025 industry recommendation allows combining platform labels with text marking ([Reklamombudsmannen](https://reklamombudsmannen.org/media/1amjljh3/rekommendation-f%C3%B6r-reklammarkering-i-some-komm-sva-iab.pdf)).
@@ -857,7 +854,7 @@ If launch slips into February, make **Galentine's/Valentine's** the launch hook 
 - **Early access** through a TestFlight public link. Up to 10,000 external testers are allowed, and the first build must pass Beta App Review ([Apple](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers)).
 - **Every stamp free** through offer codes. There's a 2026 forum report of redemption failures for non-consumables, so test them first.
 - **A physical mailer:** 5 printed postcards with our card-back design and a handwritten thank-you, stamped and posted. It's on-brand, and creators tend to film it.
-- **A unique link,** `[APP].app/c-<code>`, for attribution (§11).
+- **A unique link,** `offpost.app/c-<code>`, for attribution (§11).
 - **Paid tier:** a flat fee per video plus 30 days of Spark Ads and partnership-ad rights. My rough estimate is €50–150 for nano and €150–500 for micro creators *(not sourced; check local rates)*.
 
 **The brief (one page)**
@@ -879,13 +876,13 @@ If launch slips into February, make **Galentine's/Valentine's** the launch hook 
 
 **Outreach DM (English; fill in the brackets)**
 
-> Hi! Loved your [specific video], especially [one specific detail]. We're a tiny team in Sweden making [APP], an iPhone app for posting a few trip photos as a postcard to a handful of friends instead of to a feed. No likes, no followers, and friends get it in their normal chat without needing the app.
+> Hi! Loved your [specific video], especially [one specific detail]. We're a tiny team in Sweden making Offpost, an iPhone app for posting a few trip photos as a postcard to a handful of friends instead of to a feed. No likes, no followers, and friends get it in their normal chat without needing the app.
 > Would you like early access before we launch on [date], plus every stamp for free? There's no obligation to post. If you do want to make a video, we'd pay [€X] for one, plus 30 days of ad rights, and it would be labelled as an ad, of course.
 > Either way: post one card to someone you miss. That's the whole idea.
-> [Your first name], [APP]
+> [Your first name], Offpost
 
 - **Follow-up:** one follow-up after 5 days, never more.
-- **UGC mechanic: "Post one to the sorting office."** People hand-deliver a card link to `@[APP]` by DM. With written permission, we feature it in *Mail call* as a screen recording of the card, with any other people's faces blurred.
+- **UGC mechanic: "Post one to the sorting office."** People hand-deliver a card link to `@offpost` by DM. With written permission, we feature it in *Mail call* as a screen recording of the card, with any other people's faces blurred.
 - **Contract essentials:**
   - Disclosure (the platform label, plus "Reklam/Annons" at the start for Swedish audiences).
   - Usage rights and duration.
@@ -901,11 +898,11 @@ If launch slips into February, make **Galentine's/Valentine's** the launch hook 
 **How**
 - **TikTok: Spark Ads.** Boost our own posts, and creators' posts using their authorisation codes.
   - Budget minimums are **more than $20 a day per ad group**, and more than $50 a day per campaign if you set a campaign budget ([TikTok](https://ads.tiktok.com/resources/help/article/budget)). Use ad-group budgets only.
-  - **Objective: Traffic** to `[APP].app/go`, a page with a sample card that flips, the App Store badge and a Smart App Banner carrying the campaign token.
+  - **Objective: Traffic** to `offpost.app/go`, a page with a sample card that flips, the App Store badge and a Smart App Banner carrying the campaign token.
   - This avoids TikTok's iOS app-install campaigns, which need SKAdNetwork set up through an MMP or the TikTok SDK ([TikTok](https://ads.tiktok.com/help/article/measurement-considerations-ios14)). Revisit only if you add an MMP later.
 - **Instagram: boost Reels in the app.**
   - Start at about €5 a day for 7 days. Meta's guidance is at least $5 a day for 6–7 days or more ([Hootsuite](https://blog.hootsuite.com/boost-instagram-reels/)).
-  - Aim for "More website visits" to `[APP].app/go`.
+  - Aim for "More website visits" to `offpost.app/go`.
   - Use **partnership ads** for creator posts. These need the Paid partnership label.
 
 **Budget**
@@ -943,7 +940,7 @@ If launch slips into February, make **Galentine's/Valentine's** the launch hook 
 | Stop | 3-second hold (read the retention graph at 0:03); Instagram **skip rate** (share of viewers who skip in the first 3 s, [Meta](https://developers.facebook.com/blog/post/2025/12/03/instragram-api-updates/)) | TikTok Studio, Instagram Insights | Hold ≥60%; skip rate ≤50% |
 | Watch | Average % watched; full-watch rate | Same | ≥50% average on 8–15 s videos |
 | Care | Shares and sends per 1,000 views; saves; comments that tag a person | Same | ≥5 shares per 1,000 views |
-| Intent | Profile visits per 1,000 views; link clicks | Platforms plus `[APP].app` redirect counts | Track the trend |
+| Intent | Profile visits per 1,000 views; link clicks | Platforms plus `offpost.app` redirect counts | Track the trend |
 | Install | Product-page views; downloads and pre-orders by campaign | App Store Connect → Acquisition → Campaigns | Cost per install below €2 when paid |
 | **Activate (north star)** | % of new accounts that post a first card within 7 days; cards per active user; recipients per card | Own backend, aggregate counts | ≥40% post a first card within 7 days |
 | Loop | Installs from recipients (`ct=webcard`, `ct=clip`) per 100 cards posted | App Store Connect | Track it: this is the product's own growth engine |
@@ -953,19 +950,19 @@ If launch slips into February, make **Galentine's/Valentine's** the launch hook 
 - **Campaign links** are the App Store URL plus `pt` (provider token, generated in App Store Connect) plus `ct` (campaign token), plus `mt=8` ([Apple](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)).
   - Campaigns show up after 24 hours and at least 5 first-time downloads.
   - The Campaigns tab only appears once the app has some analytics data, so create the redirects now and add `ct` as soon as the tab is available.
-- **Short links on `[APP].app`:** Worker 302 redirects with aggregate click counts, and no cookies or IP addresses.
+- **Short links on `offpost.app`:** Worker 302 redirects with aggregate click counts, and no cookies or IP addresses.
 
 | Short link | Campaign token |
 |---|---|
-| `[APP].app/tt` | `tt-bio` |
-| `[APP].app/ig` | `ig-bio` |
-| `[APP].app/c-<code>` | `cr-<code>` |
-| `[APP].app/go?s=tt-<test>` | `tt-ad-<test>` |
-| `[APP].app/go?s=ig-<test>` | `ig-ad-<test>` |
+| `offpost.app/tt` | `tt-bio` |
+| `offpost.app/ig` | `ig-bio` |
+| `offpost.app/c-<code>` | `cr-<code>` |
+| `offpost.app/go?s=tt-<test>` | `tt-ad-<test>` |
+| `offpost.app/go?s=ig-<test>` | `ig-ad-<test>` |
 
 - **Inside the product:**
   - Add `affiliate-data=pt=…&ct=webcard` to the Smart App Banner on the web card viewer.
-  - Pass `campaignToken` `clip` (with the provider token) to the App Clip's "Get [APP]" overlay.
+  - Pass `campaignToken` `clip` (with the provider token) to the App Clip's "Get Offpost" overlay.
   - Every card a person posts is an ad to people who don't have the app yet. Measure it.
 - **Blind spot:** many viewers will search the App Store for the name after seeing a video. Those installs show up as App Store Search.
   - Proxy 1: compare search downloads on posting days with quiet days.
@@ -991,7 +988,7 @@ If launch slips into February, make **Galentine's/Valentine's** the launch hook 
 |---|---|
 | **The irony:** an anti-social app marketing on social media | **Lean in.** Make it a running joke (S13, "Things we'll never build"). The line is: "We're not anti-phone, we're anti-audience." Never use growth hacks that contradict the message (follow-for-follow, fake urgency, engagement bait). Answer hypocrisy comments with humour, in voice |
 | **AI backlash and uncanny valley** (39% of Gen Z already find feeds less human because of AI) | Use AI for objects, places and papercraft only: no AI humans, faces or cloned voices. Label everything. Keep the emotional core real (screen recordings, creators, real recipients). After launch, keep AI-led videos to 50% or less, and watch comments for "AI slop" mentions |
-| **Name not final** | Use the `[APP]` placeholder everywhere. Pre-launch videos lean on the slogan and the word "postcard", so they survive the rename. Check the App Store name, `.app` domain and both handles at once. Avoid names that collide with songs or creators. Use `@justsendapostcard` as a stable fallback handle. Put "postcard" in the App Store subtitle for search |
+| **Name confusion** | "Offpost" is new and says nothing about postcards on its own, so pair it with the slogan everywhere ("Offpost. Just send a postcard.") and put "postcard" in the App Store subtitle for search. Grab `@offpost` on both platforms and `offpost.app` at once; `@justsendapostcard` is the fallback handle |
 | **Showing features that aren't verified on real phones** (App Clip card in Messages, the iMessage bubble and the WhatsApp round trip are untested on real devices per the README) | Film S08 and any chat-arrival shots only after they're verified on real devices. Until then, show the web-link path. Apple and EU rules both require showing the app as it really works |
 | **Overclaiming privacy, recall or expiry** | Use the honest copy only: "the link stops opening". The note and preview stay in their chat (S11 turns this into a joke). Never say "disappears", "unsend" or "100% private" |
 | **Low early reach** | Volume (5 a week), Trial Reels, the creator wave and video replies. Judge formats on their median, not on single videos |

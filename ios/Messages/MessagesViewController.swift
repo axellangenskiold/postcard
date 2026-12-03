@@ -21,7 +21,7 @@ final class MessagesViewController: MSMessagesAppViewController {
         case (let token?, _): AnyView(ViewerView(token: token))
         default: AnyView(ZStack {
             Theme.paper.ignoresSafeArea()
-            EmptyNote(title: "Write a postcard", text: "Open wywh to write one. Cards you post to friends on wywh flip right here in the chat.")
+            EmptyNote(title: "Write a postcard", text: "Open Offpost to write one. Cards you post to friends on Offpost flip right here in the chat.")
         })
         }
         host?.willMove(toParent: nil); host?.view.removeFromSuperview(); host?.removeFromParent()
