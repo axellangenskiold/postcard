@@ -17,8 +17,8 @@
   ],
   "triggers": { "crons": ["17 * * * *"] },
   "vars": {
-    "TEAM_ID": "ABCDE12345",
-    "BUNDLE_ID": "com.example.postcard",
+    "TEAM_ID": "5QWX246F7X",
+    "BUNDLE_ID": "com.axellangenskiold.postcard",
     "APP_STORE_ID": "",
     "CONTACT_EMAIL": "hello@example.com"
   }

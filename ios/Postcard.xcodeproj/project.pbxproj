@@ -14,9 +14,12 @@
 		33E041F00DA0EE054DE34463 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDD7CEE63A53F0F2DC7FAC8 /* Theme.swift */; };
 		35AABACFBC87403B052B36B1 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A6D354E91D1BA5601181E9 /* API.swift */; };
 		40EFDFF42199593BB0D2622F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDD7CEE63A53F0F2DC7FAC8 /* Theme.swift */; };
+		50E5FEE5081E2AFA0E51A90F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F83C18132493F41B9A0EA2B7 /* PrivacyInfo.xcprivacy */; };
+		5338730771972DC5A5DC4C7E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C06AFDE6EC6184E15B8C57CB /* Assets.xcassets */; };
 		5B31762CF3E466C700B83D8E /* Shop.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF4A904DFF821A5F43183D06 /* Shop.swift */; };
 		667C26AC8731228A7BCE2162 /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CA11158E660FBA80BE5DA618 /* Caveat.ttf */; };
 		6836BF26757A0A1FDD232AC3 /* AddressBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118AB850D646E0B74A2C8E35 /* AddressBook.swift */; };
+		791E4A282E2FECF7FECF1097 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F83C18132493F41B9A0EA2B7 /* PrivacyInfo.xcprivacy */; };
 		7AC8A6A24A661CA97BB3F6E5 /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31072CCDC8997923AC4139E8 /* Remote.swift */; };
 		7FCBB0834B1C154CBE046DBB /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CA11158E660FBA80BE5DA618 /* Caveat.ttf */; };
 		81C53D7E56083E7F9A232B5F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDD7CEE63A53F0F2DC7FAC8 /* Theme.swift */; };
@@ -40,6 +43,7 @@
 		CCC67826935909E0B0E02966 /* PostcardClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 230F694CC179C49CFFF035C1 /* PostcardClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		CFB531D50683C3C8F9182B44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3CFEE761EFCCA57D2161F501 /* Assets.xcassets */; };
 		D20D05EABF280A96054B3834 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3CFEE761EFCCA57D2161F501 /* Assets.xcassets */; };
+		E6F408447917643A3F8D3DF2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F83C18132493F41B9A0EA2B7 /* PrivacyInfo.xcprivacy */; };
 		F07F9D5C8DAA93ADE20E7306 /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31072CCDC8997923AC4139E8 /* Remote.swift */; };
 		F14AD9FB9D50FC70F9C0F206 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BB19CA39F756F93BB90031 /* Card.swift */; };
 		FF27750212D093AE104EAD03 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = C11CB58CDD98A5E89B2868AD /* OFL.txt */; };
@@ -126,6 +130,7 @@
 		DD1C5F5D6C1E0CE629B1CDCB /* Write.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Write.swift; sourceTree = "<group>"; };
 		DD4878145C01D1C0AB8D8547 /* ClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipApp.swift; sourceTree = "<group>"; };
 		EF4A904DFF821A5F43183D06 /* Shop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shop.swift; sourceTree = "<group>"; };
+		F83C18132493F41B9A0EA2B7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F9E78D16464B023E9E5A63C6 /* PostcardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostcardApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -200,6 +205,7 @@
 			children = (
 				3CFEE761EFCCA57D2161F501 /* Assets.xcassets */,
 				C0BB19CA39F756F93BB90031 /* Card.swift */,
+				F83C18132493F41B9A0EA2B7 /* PrivacyInfo.xcprivacy */,
 				31072CCDC8997923AC4139E8 /* Remote.swift */,
 				1DDD7CEE63A53F0F2DC7FAC8 /* Theme.swift */,
 				E3C17DC671C9FAB2EB118959 /* Fonts */,
@@ -313,17 +319,17 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					29DBEF1CA6C9FBA58C4858A2 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 5QWX246F7X;
 						TestTargetID = 7AE36F9A529730265C8ADD89;
 					};
 					7AE36F9A529730265C8ADD89 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 5QWX246F7X;
 					};
 					9A4F548AF032452148629A94 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 5QWX246F7X;
 					};
 					9C4F07A891FF4B6C9FB0BB3B = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 5QWX246F7X;
 					};
 				};
 			};
@@ -358,6 +364,7 @@
 				CFB531D50683C3C8F9182B44 /* Assets.xcassets in Resources */,
 				7FCBB0834B1C154CBE046DBB /* Caveat.ttf in Resources */,
 				FF27750212D093AE104EAD03 /* OFL.txt in Resources */,
+				791E4A282E2FECF7FECF1097 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -366,8 +373,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				D20D05EABF280A96054B3834 /* Assets.xcassets in Resources */,
+				5338730771972DC5A5DC4C7E /* Assets.xcassets in Resources */,
 				667C26AC8731228A7BCE2162 /* Caveat.ttf in Resources */,
 				AFD4FD4E32217A73234AF97B /* OFL.txt in Resources */,
+				50E5FEE5081E2AFA0E51A90F /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -379,6 +388,7 @@
 				B5EBE6ACD5FBE216ECCF64CC /* Assets.xcassets in Resources */,
 				AB133E031A64D6FF0A45E642 /* Caveat.ttf in Resources */,
 				28A3CE7B906776BE903AFDBE /* OFL.txt in Resources */,
+				E6F408447917643A3F8D3DF2 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -460,7 +470,7 @@
 		2B2663028E79E8D8D93EC228 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Clip/PostcardClip.entitlements;
 				INFOPLIST_FILE = Clip/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -495,8 +505,8 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				API_BASE = "http://localhost:8787";
-				APP_GROUP = group.com.example.postcard;
-				BUNDLE_ID = com.example.postcard;
+				APP_GROUP = group.com.axellangenskiold.postcard;
+				BUNDLE_ID = com.axellangenskiold.postcard;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -529,7 +539,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 5QWX246F7X;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -548,7 +558,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.1;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -572,7 +582,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.PostcardUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.axellangenskiold.PostcardUITests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = Postcard;
@@ -601,8 +611,8 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				API_BASE = "https://$(POSTCARD_DOMAIN)";
-				APP_GROUP = group.com.example.postcard;
-				BUNDLE_ID = com.example.postcard;
+				APP_GROUP = group.com.axellangenskiold.postcard;
+				BUNDLE_ID = com.axellangenskiold.postcard;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -635,7 +645,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 5QWX246F7X;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -648,7 +658,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.1;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				POSTCARD_DOMAIN = postcard.example;
@@ -688,7 +698,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.PostcardUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.axellangenskiold.PostcardUITests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = Postcard;
@@ -698,7 +708,7 @@
 		CF571D2696B22FB7D0C67AD2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Clip/PostcardClip.entitlements;
 				INFOPLIST_FILE = Clip/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

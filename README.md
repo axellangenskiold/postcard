@@ -56,14 +56,17 @@ Never set `DEV_AUTH` in production.
 
 ## Apple setup
 
-In `ios/project.yml`, change the four values at the top (`DEVELOPMENT_TEAM`, `POSTCARD_DOMAIN`, `BUNDLE_ID`,
-`APP_GROUP`), then run `xcodegen`. In the developer portal / App Store Connect:
+Ships on team `5QWX246F7X` as `com.axellangenskiold.postcard` (+ `.Clip`, `.Messages`, group
+`group.com.axellangenskiold.postcard`); those App IDs and capabilities are already registered (Xcode automatic signing).
+Still to set: `POSTCARD_DOMAIN` in `ios/project.yml` and the contact address (see Deploy).
 
-1. App IDs for `<bundle>`, `<bundle>.Clip`, `<bundle>.Messages` with the App Group; Sign in with Apple and
-   Associated Domains on the app; Associated Domains on the Clip.
-2. App Store Connect → App Clip → add an **advanced App Clip experience** for `https://<domain>/c/` (prefix URL),
-   so links in Messages show the App Clip card (§8.3, spike 3).
-3. The Worker serves `/.well-known/apple-app-site-association` for both universal links and the App Clip.
+- **Upload to TestFlight:** `ios/release.sh` (archive + upload; build number = commit count). The app must exist in App Store Connect.
+- **Stamps for sale:** non-consumable in-app purchases `stamp.lighthouse`, `stamp.balloon`, `stamp.sailboat`, `stamp.moon`,
+  `stamp.cactus`, `stamp.palm`, lowest price. `ios/Postcard.storekit` mirrors them for testing from Xcode.
+- **App Clip:** App Store Connect → the version → App Clip → add an **advanced App Clip experience** for `https://<domain>/c/`
+  (prefix URL), so links in Messages show the App Clip card (§8.3, spike 3). The Worker serves
+  `/.well-known/apple-app-site-association` for both universal links and the App Clip.
+- `Shared/PrivacyInfo.xcprivacy` declares the one "required reason" API used (UserDefaults).
 
 ## What's built
 
