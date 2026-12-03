@@ -94,7 +94,7 @@ struct CardDetailView: View {
                     Text("The full postcard will no longer open for anyone. The animated preview already in their chat can’t be pulled back.")
                 }
                 .confirmationDialog("What’s wrong with this postcard?", isPresented: $confirmReport, titleVisibility: .visible) {
-                    ForEach([("It’s spam", "spam"), ("It’s abusive or offensive", "abusive"), ("It’s about me, take it down", "about-me")], id: \.1) { label, reason in
+                    ForEach([("It’s spam", "spam"), ("It’s abusive or offensive", "abusive"), ("It’s about me, take it down", "about-me"), ("It’s illegal", "illegal")], id: \.1) { label, reason in
                         Button(label) { Task { await report(card, reason) } }
                     }
                 }

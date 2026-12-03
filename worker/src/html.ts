@@ -72,10 +72,11 @@ ${n > 1 ? `<button class="nav prev" type="button" aria-label="Previous photo">�
 <label><input type="radio" name="reason" value="spam" required> It’s spam</label>
 <label><input type="radio" name="reason" value="abusive"> It’s abusive or offensive</label>
 <label><input type="radio" name="reason" value="about-me"> It’s about me and I want it removed</label>
+<label><input type="radio" name="reason" value="illegal"> It’s illegal</label>
 <label><input type="radio" name="reason" value="other"> Something else</label>
 <textarea name="details" maxlength="500" rows="2" placeholder="Anything we should know? (optional)"></textarea>
 <button type="submit">Send report</button></form></details>
-<p class="small">Anyone with this link can see this postcard until ${untilDate(c.expiresAt)}, like a card on the fridge.</p>
+<p class="small">Anyone with this link can see this postcard until ${untilDate(c.expiresAt)}, like a card on the fridge. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
 </main><script src="/card.js" defer></script></body></html>`;
 }
 

@@ -40,6 +40,8 @@ struct SignInView: View {
             }
             if let error { Text(error).font(.footnote).foregroundStyle(Theme.red) }
             Text("We never see your contacts or your phone number.").font(.footnote).foregroundStyle(Theme.muted)
+            Text((try? AttributedString(markdown: "By continuing you agree to the [Terms](\(Config.api.appending(path: "terms"))) and the [Privacy policy](\(Config.api.appending(path: "privacy"))).")) ?? "")
+                .font(.footnote).foregroundStyle(Theme.muted).tint(Theme.ink).multilineTextAlignment(.center)
         }
         .foregroundStyle(Theme.ink)
         .padding(24)
@@ -84,6 +86,7 @@ struct SettingsView: View {
                 Toggle("Plain handwriting", isOn: $plain)
             } footer: { Text("Shows notes in a plain font that’s easier to read.") }
             Section {
+                Link("Terms", destination: Config.api.appending(path: "terms"))
                 Link("Privacy", destination: Config.api.appending(path: "privacy"))
                 Link("Contact us", destination: URL(string: "mailto:hello@example.com")!)
             }
