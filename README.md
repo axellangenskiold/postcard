@@ -1,6 +1,8 @@
-# Postcard
+# wywh
 
-The anti-social social media app. No feed, no likes, no followers. Just postcards, posted to the people you care about.
+*Wish you were here.* The anti-social social media app. No feed, no likes, no followers. Just send a postcard.
+
+The code still says Postcard (targets, types, folders); only what people see says wywh.
 
 ```
 worker/   Cloudflare Worker: JSON API, web viewer, media, AASA, admin, hourly cleanup (TypeScript, no framework)
@@ -49,16 +51,14 @@ npx wrangler secret put ADMIN_PASSWORD
 npm run deploy                                               # applies migrations, then deploys
 ```
 
-Then in `wrangler.jsonc` set `TEAM_ID`, `BUNDLE_ID` and (after App Store approval) `APP_STORE_ID`, and attach
-your domain to the Worker (Workers → Settings → Domains). Replace `hello@example.com` in `public/*.html`
-and `ios/App/Settings.swift`. Optionally put `/admin` behind Cloudflare Access too.
+Then attach `wywh.app` to the Worker (Workers → Settings → Domains), and set up `hello@wywh.app` (Cloudflare Email
+Routing, free). After App Store approval set `APP_STORE_ID` in `wrangler.jsonc`. Optionally put `/admin` behind Cloudflare Access too.
 Never set `DEV_AUTH` in production.
 
 ## Apple setup
 
-Ships on team `5QWX246F7X` as `com.axellangenskiold.postcard` (+ `.Clip`, `.Messages`, group
-`group.com.axellangenskiold.postcard`); those App IDs and capabilities are already registered (Xcode automatic signing).
-Still to set: `POSTCARD_DOMAIN` in `ios/project.yml` and the contact address (see Deploy).
+Ships on team `5QWX246F7X` as `app.wywh` (+ `.Clip`, `.Messages`, group `group.app.wywh`) on `wywh.app`.
+Legal pages: `worker/public/terms.html` and `privacy.html` (operator, DSA contact point, GDPR basics).
 
 - **Upload to TestFlight:** `ios/release.sh` (archive + upload; build number = commit count). The app must exist in App Store Connect.
 - **Stamps for sale:** non-consumable in-app purchases `stamp.lighthouse`, `stamp.balloon`, `stamp.sailboat`, `stamp.moon`,

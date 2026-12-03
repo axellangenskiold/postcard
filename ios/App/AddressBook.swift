@@ -116,14 +116,14 @@ struct AddressBookView: View {
             Section {
                 ContactAccessButton(queryString: search) { _ in Task { await load() } }
             } footer: {
-                Text("Postcard only sees the contacts you’ve shared with it.")
+                Text("wywh only sees the contacts you’ve shared with it.")
             }
         }
     }
 
     private var denied: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Postcard can’t see your contacts").font(.headline)
+            Text("wywh can’t see your contacts").font(.headline)
             Text("Allow it in Settings to search them here. They never leave your phone. Or pick people one by one instead.")
                 .font(.subheadline).foregroundStyle(Theme.muted)
             Button("Open Settings") { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }

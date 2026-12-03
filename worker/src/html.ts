@@ -66,7 +66,7 @@ ${env.APP_STORE_ID ? `<meta name="apple-itunes-app" content="app-id=${esc(env.AP
 <button class="close" type="button" aria-label="Close" autofocus>✕</button>
 ${n > 1 ? `<button class="nav prev" type="button" aria-label="Previous photo">‹</button><button class="nav next" type="button" aria-label="Next photo">›</button><p class="count" id="count">1 / ${n}</p>` : ''}
 </dialog>
-<a class="button" href="${store}">Get Postcard</a>
+<a class="button" href="${store}">Get wywh</a>
 <details class="report"><summary>Report this postcard</summary>
 <form method="post" action="/c/${token}/report">
 <label><input type="radio" name="reason" value="spam" required> It’s spam</label>
@@ -82,7 +82,7 @@ ${n > 1 ? `<button class="nav prev" type="button" aria-label="Previous photo">�
 
 export const messagePage = (title: string, text: string) => `${head(title)}<body><main class="desk message">
 <svg class="envelope" viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5l28 21L60 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-<h1>${esc(title)}</h1>${text ? `<p>${esc(text)}</p>` : ''}<a class="link" href="/">What is Postcard?</a></main></body></html>`;
+<h1>${esc(title)}</h1>${text ? `<p>${esc(text)}</p>` : ''}<a class="link" href="/">What is wywh?</a></main></body></html>`;
 
 type ReportRow = { id: string; reason: string; created_at: number; token: string; sender_name: string | null; note: string | null; status: string | null };
 export const adminPage = (rows: ReportRow[]) => `${head('Reports')}<body><main class="admin"><h1>Open reports (${rows.length})</h1>

@@ -17,8 +17,8 @@ struct SignInView: View {
         VStack(spacing: 22) {
             Spacer()
             StampView(id: "airmail", width: 84)
-            Text("Postcard").font(Theme.serif(.largeTitle))
-            Text("No feed, no likes, no followers.\nJust postcards, posted to the people you care about.")
+            Text("wywh").font(Theme.serif(.largeTitle))
+            Text("Wish you were here.\nNo feed, no likes, no followers. Just send a postcard.")
                 .multilineTextAlignment(.center).foregroundStyle(Theme.muted)
             Spacer()
             VStack(alignment: .leading, spacing: 6) {
@@ -88,7 +88,7 @@ struct SettingsView: View {
             Section {
                 Link("Terms", destination: Config.api.appending(path: "terms"))
                 Link("Privacy", destination: Config.api.appending(path: "privacy"))
-                Link("Contact us", destination: URL(string: "mailto:hello@example.com")!)
+                Link("Contact us", destination: URL(string: "mailto:hello@wywh.app")!)
             }
             Section {
                 Button("Sign out") { API.session = nil }

@@ -18,9 +18,9 @@
   "triggers": { "crons": ["17 * * * *"] },
   "vars": {
     "TEAM_ID": "5QWX246F7X",
-    "BUNDLE_ID": "com.axellangenskiold.postcard",
+    "BUNDLE_ID": "app.wywh",
     "APP_STORE_ID": "",
-    "CONTACT_EMAIL": "hello@example.com"
+    "CONTACT_EMAIL": "hello@wywh.app"
   }
   // Secrets (wrangler secret put): ADMIN_PASSWORD. Local-only: DEV_AUTH=1 in .dev.vars.
 }

@@ -1,7 +1,7 @@
 # Source of truth for Postcard.xcodeproj. After editing: `xcodegen` (brew install xcodegen).
 name: Postcard
 options:
-  bundleIdPrefix: com.axellangenskiold
+  bundleIdPrefix: app.wywh
   deploymentTarget: { iOS: "17.1" }
   createIntermediateGroups: true
 
@@ -9,9 +9,9 @@ settings:
   base:
     # ↓ The only things to change before running on a device / shipping.
     DEVELOPMENT_TEAM: 5QWX246F7X  # Gustaf Jensen
-    POSTCARD_DOMAIN: postcard.example
-    BUNDLE_ID: com.axellangenskiold.postcard
-    APP_GROUP: group.com.axellangenskiold.postcard
+    POSTCARD_DOMAIN: wywh.app
+    BUNDLE_ID: app.wywh
+    APP_GROUP: group.app.wywh
     # ↑
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"
@@ -42,7 +42,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Postcard
+        CFBundleDisplayName: wywh
         UILaunchScreen: { UIColorName: "" }
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIAppFonts: [Caveat.ttf]
@@ -76,7 +76,7 @@ targets:
     info:
       path: Clip/Info.plist
       properties:
-        CFBundleDisplayName: Postcard
+        CFBundleDisplayName: wywh
         UILaunchScreen: { UIColorName: "" }
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIAppFonts: [Caveat.ttf]
@@ -103,7 +103,7 @@ targets:
     info:
       path: Messages/Info.plist
       properties:
-        CFBundleDisplayName: Postcard
+        CFBundleDisplayName: wywh
         UIAppFonts: [Caveat.ttf]
         PostcardAPI: $(API_BASE)
         PostcardAppGroup: $(APP_GROUP)
